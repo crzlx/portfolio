@@ -51,7 +51,7 @@ details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px so
 summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:28px;padding:24px 0;font-size:clamp(20px,2.2vw,33px);letter-spacing:-.045em;font-weight:700}
 summary::-webkit-details-marker{display:none}summary:after{content:"+";margin-left:auto;font:28px monospace;color:var(--accent)}details[open] summary:after{content:"−"}
 details p{max-width:810px;margin:0 0 30px 48px;color:var(--copy)}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:7%;border-top:1px solid var(--line);padding:55px 0 72px}.about h2{margin-bottom:0}.about p{font-size:20px}.about .pill{margin-top:28px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:7%;border-top:1px solid var(--line);padding:55px 0}.about h2{margin-bottom:0}.about p{font-size:20px}.about .contact{margin-bottom:0}
 footer{border-top:1px solid var(--line);padding:28px 0 46px;font-size:14px;font-weight:700}
 dialog{background:#100d18;color:white;border:0;width:100vw;height:100dvh;max-width:none;max-height:none;padding:0;margin:0;overflow:auto}dialog::backdrop{background:#100d18}
 body:has(dialog[open]){overflow:hidden}
@@ -137,7 +137,7 @@ h1{font-size:clamp(38px,5.1vw,78px);font-weight:750;letter-spacing:-.055em;margi
 <details><summary><span class="counter">03</span>Comparar jogos com o PC</summary><p>Organizei nove fichas de jogos em cinco faixas de hardware. O usuário pode consultar qualquer faixa. Separei os requisitos publicados, as projeções do modelo FPS Forecast e os valores que a pessoa mede no próprio jogo.</p></details>
 <details><summary><span class="counter">04</span>Automatizar a manutenção no Linux</summary><p>Criei uma edição pessoal para Lubuntu com Python e Tkinter. Empacotei o aplicativo em .deb e integrei o APT, o Snap e a autorização do sistema. A prévia é conferida novamente antes da atualização. Validei o pacote e simulei as operações. A instalação em um notebook com Lubuntu ainda precisa de validação nativa.</p></details>
 </div></section>
-<section class="about" id="sobre"><div><div class="eyebrow">Sobre mim</div><h2>Pedro Cândido</h2></div><div><p>Gosto de acompanhar uma ideia desde a primeira tela até o instalador. No TechFix, isso significou desenhar interações, lidar com diferentes configurações de hardware e testar o que acontece quando uma operação falha.</p><div class="contact"><a href="https://github.com/crzlx">GitHub / crzlx ↗</a><a href="mailto:pedroscandido289@gmail.com">pedroscandido289@gmail.com ↗</a></div><button class="pill" id="again"><i class="play"></i> Iniciar apresentação</button></div></section>
+<section class="about" id="sobre"><div><div class="eyebrow">Sobre mim</div><h2>Pedro Cândido</h2></div><div><p>Gosto de acompanhar uma ideia desde a primeira tela até o instalador. No TechFix, isso significou desenhar interações, lidar com diferentes configurações de hardware e testar o que acontece quando uma operação falha.</p><div class="contact"><a href="https://github.com/crzlx">GitHub / crzlx ↗</a><a href="mailto:pedroscandido289@gmail.com">pedroscandido289@gmail.com ↗</a></div></div></section>
 </main><footer class="between"><span>Pedro Cândido / Portfólio</span><a href="#topo">Voltar ao topo ↑</a></footer></div>
 <dialog aria-label="Apresentação do TechFix" id="viewer"><div class="viewer"><div class="between"><strong>Pedro Cândido / TechFix</strong><button id="close" class="pill">Fechar ×</button></div><div class="stage"><article aria-live="polite"><div class="eyebrow" id="kind"></div><h2 id="heading"></h2><p id="story"></p></article><img id="slide" alt=""></div>
 <div class="between"><span class="controls"><button id="back" class="round" aria-label="Slide anterior">←</button><span id="num"></span><button id="forward" class="round" aria-label="Próximo slide">→</button></span><button id="enlarge" class="pill">Ampliar</button></div></div></dialog>
@@ -201,7 +201,7 @@ function openSlide(i,big=false){
  $('num').textContent='0'+(pos+1)+' / 06';zoom(big)
  if(!viewer.open)viewer.showModal();viewer.scrollTop=0
 }
-for(const id of ['again','present','openCase'])$(id).onclick=()=>openSlide(0)
+for(const id of ['present','openCase'])$(id).onclick=()=>openSlide(0)
 $('openImage').onclick=()=>openSlide(idx,true)
 $('close').onclick=()=>viewer.close()
 $('back').onclick=()=>openSlide(pos-1);$('forward').onclick=()=>openSlide(pos+1)
