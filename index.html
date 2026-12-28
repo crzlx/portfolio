@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pedro Candido — Aplicativos e sites</title>
-<meta name="description" content="Portfólio de Pedro Candido. Veja como desenvolvi o TechFix, da interface de monitoramento à automação de tarefas no Linux.">
+<meta name="description" content="Portfólio de Pedro Candido. Experimente um caixa de açaíteria e conheça o TechFix, da interface de monitoramento à automação de tarefas no Linux.">
 <style>
 @font-face{font-family:Manrope;src:url(assets/manrope.ttf) format("truetype");font-weight:200 800;font-display:swap}
 *{box-sizing:border-box}
@@ -64,20 +64,31 @@ body:has(dialog[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 @page{size:420px 760px;margin:0}
 @media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}.wrap,dialog{display:none!important}.print{display:block}.sheet{height:759px;padding:32px;break-after:page;display:flex;flex-direction:column;justify-content:center;gap:24px}.sheet:last-child{break-after:auto}.sheet h2{font-size:44px}.sheet img{width:100%;max-height:328px;object-fit:contain;border-radius:8px}.sheet p{font-size:18px}.sheet .eyebrow{margin-bottom:auto}.sheet .counter{margin-top:auto}.cover h2{font-size:93px}.cover img{max-height:300px}}
-.contact{display:grid;gap:9px;margin:18px 0 28px;font-size:clamp(14px,1.3vw,18px);overflow-wrap:anywhere}.contact a{text-decoration:underline;text-underline-offset:4px}.contact a:hover{color:#af3100}@media(max-width:430px){.brand{font-size:16px;gap:5px}header .pill{padding:0 12px;font-size:13px}footer{font-size:12px}.viewer strong{font-size:13px}}.sheet a{font-size:16px;text-decoration:underline}.stage h2{overflow-wrap:anywhere}@media(max-width:700px){.artline{bottom:-30px}.art{margin-bottom:34px}}@media(max-width:380px){.viewer .pill{padding-inline:10px;font-size:13px}.viewer .controls{gap:6px}}</style></head>
+.contact{display:grid;gap:9px;margin:18px 0 28px;font-size:clamp(14px,1.3vw,18px);overflow-wrap:anywhere}.contact a{text-decoration:underline;text-underline-offset:4px}.contact a:hover{color:#af3100}@media(max-width:430px){.brand{font-size:16px;gap:5px}header .pill{padding:0 12px;font-size:13px}footer{font-size:12px}.viewer strong{font-size:13px}}.sheet a{font-size:16px;text-decoration:underline}.stage h2{overflow-wrap:anywhere}@media(max-width:700px){.artline{bottom:-30px}.art{margin-bottom:34px}}@media(max-width:380px){.viewer .pill{padding-inline:10px;font-size:13px}.viewer .controls{gap:6px}}#acai{padding:40px 0 70px;scroll-margin-top:10px}.bowl{display:grid;grid-template-columns:1.2fr 1fr;border-radius:26px;overflow:hidden;background:#eae1fb;color:#321346;font-size:16px}.bill,.ledger{padding:clamp(20px,3.4vw,52px);min-width:0}.bill{background:linear-gradient(125deg,#faf5ff,#dfcbfb)}.fruit{float:right;font-size:clamp(32px,5vw,80px);transform:rotate(-15deg)}.bowl h2,.ledger h3{font-size:clamp(32px,4.2vw,66px);letter-spacing:-.06em;line-height:1.12;margin:12px 0;overflow-wrap:anywhere}.bowl small{font-weight:800;letter-spacing:.1em;font-size:11px}.bowl p{margin:12px 0 22px;max-width:38ch}.ledger{background:#321346;color:#fff}.ledger p{font-size:13px;color:#e2cbf7;margin:25px 0 0}.totals,#sizes,.fields,.pay,#extras{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.totals{margin:25px 0}.totals div{flex:1;background:#502464;border-radius:14px;padding:14px;font-size:14px}.totals b{display:block;font-size:21px;color:#d6fa9c}.bowl button,.bowl input,.bowl select{font:inherit;font-weight:700;color:inherit;padding:10px;border:1px solid #9875ae;border-radius:12px;background:#ffffff50;min-width:0}.bowl button{transition:transform .2s,background .2s}.bowl button:hover{transform:translateY(-2px)}#sizes button{flex:1}#extras button{font-size:13px}.bill button[aria-pressed=true],#sell{background:#511474;color:white}#sell{flex:1}.fields label{flex:1;font-size:12px;font-weight:700;min-width:80px}.fields input{display:block;width:100%;margin-top:5px;background:white;font-size:16px}.bill .between{padding:6px 0}.pay{margin-bottom:0}.bowl button:disabled{opacity:.5;cursor:default}#log{max-height:195px;overflow:auto}#log div{border-top:1px solid #ffffff35;padding:10px 0;gap:10px;font-size:14px}#log b{white-space:nowrap}#undo{margin-top:18px;font-size:14px;background:transparent}#undo:disabled{display:none}
+@media(max-width:820px){.bowl{grid-template-columns:1fr}.bowl .bill,.bowl .ledger{padding:18px}.fields{gap:4px}.fields label{font-size:11px}.bowl input,.bowl select,.bowl button{padding:8px;font-size:14px}.bowl p{font-size:14px}#acai{padding-top:20px}.intro .row{flex-wrap:wrap}.fruit{font-size:34px}.bowl small{font-size:10px}}
+</style></head>
 <body id="topo">
 <div class="wrap">
 <header><a class="brand" href="#topo" aria-label="Pedro Candido, início"><svg viewBox="0 0 36 34" aria-hidden="true"><path d="M0 33 12 1H24L12 33Z" fill="#fa511c"/><path d="M17 22 25 1Q39 3 34 15Q31 23 17 22Z" fill="currentColor"/></svg>Pedro Candido</a>
-<nav><a href="#projeto">Projeto</a><a href="#engenharia">Engenharia</a><a href="#sobre">Sobre</a></nav>
-<button class="pill solid" id="present"><i class="play"></i> Apresentar</button></header>
+<nav><a href="#acai">Açaíteria</a><a href="#projeto">TechFix</a><a href="#engenharia">Engenharia</a><a href="#sobre">Sobre</a></nav>
+<button class="pill solid" id="present"><i class="play"></i> TechFix</button></header>
 <main>
 <section class="hero">
 <div class="intro"><div class="eyebrow">Portfólio de programação</div><h1>Pedro<span>.</span></h1>
 <p>Desenvolvo aplicativos e sites que simplificam tarefas técnicas.</p>
-<div class="row"><a class="pill solid" href="#projeto">Ver projeto <span class="arrow">↓</span></a><a class="secondary" href="#sobre">Sobre mim <span>↗</span></a></div></div>
+<div class="row"><a class="pill solid" href="#acai">Testar caixa <span class="arrow">↓</span></a><a class="secondary" href="#projeto">TechFix <span>↗</span></a></div></div>
 <div class="art"><canvas id="knot" aria-hidden="true"></canvas><div class="artline"><button id="spin" aria-label="Pausar animação">Ⅱ</button> FIG. 01 / CANVAS</div></div>
 </section>
-<section id="projeto"><div class="between titlebar"><h2 class="eyebrow">Projeto em destaque</h2><span class="counter">01 / 01</span></div>
+<section id="acai">
+<div class="between titlebar"><h2 class="eyebrow">Demonstração interativa</h2><span class="counter">01 / 02</span></div>
+<div class="bowl"><div class="bill"><div class="fruit" aria-hidden="true">🫐</div><small>PDV • AÇAÍTERIA</small><h2>Copo Roxo</h2><p>Monte um pedido e confira o resultado da venda no caixa.</p>
+<div id="sizes"></div><div id="extras"></div>
+<div class="fields"><label>Venda (R$)<input id="price" type="number" step=".01" min=".01" max="9999"></label><label>Base (R$)<input id="baseCost" type="number" step=".01" min="0" max="9999"></label><label>Embalagem (R$)<input id="pack" type="number" step=".01" min="0" max="9999" value="0.80"></label></div>
+<div class="between"><span>Custo direto</span><b id="cost"></b></div><div class="between"><span>Sobra por copo</span><b id="gain"></b></div>
+<div class="pay"><select id="method" aria-label="Pagamento"><option>Pix</option><option>Dinheiro</option><option>Cartão</option></select><button id="sell">Simular venda →</button></div></div>
+<div class="ledger"><small>CAIXA DO DIA • SIMULAÇÃO</small><h3 id="sales">R$ 0,00</h3><div id="count" aria-live="polite"></div><div class="totals"><div>Custos diretos<b id="spent"></b></div><div>Margem bruta<b id="balance"></b></div></div>
+<div id="log"></div><button id="undo">↶ Desfazer última venda</button><p>Valores fictícios. A margem considera a base, a embalagem e os adicionais. Taxas, impostos e despesas fixas ficam de fora. Recarregue a página para zerar o teste.</p></div></div></section>
+<section id="projeto"><div class="between titlebar"><h2 class="eyebrow">Aplicativo para desktop</h2><span class="counter">02 / 02</span></div>
 <div class="case"><article><h2>TechFix</h2><p>Um aplicativo para entender o desempenho do computador, revisar ajustes do Windows e decidir o que mudar.</p>
 <div class="tags"><span>Python</span><span>PySide6</span><span>Windows</span><span>Linux</span></div>
 <button class="pill" id="openCase">Explorar projeto <span class="arrow">↗</span></button></article>
@@ -153,5 +164,24 @@ $('close').onclick=()=>viewer.close()
 $('back').onclick=()=>openSlide(pos-1);$('forward').onclick=()=>openSlide(pos+1)
 $('slide').onclick=$('enlarge').onclick=()=>zoom(!stage.classList.contains('big'))
 viewer.onkeydown=e=>{if(e.key==='ArrowRight')openSlide(pos+1);if(e.key==='ArrowLeft')openSlide(pos-1)}
-q('.print').innerHTML='<section class="sheet cover"><div class="eyebrow">Aplicativos e sites</div><h2 style="font-size:78px">Pedro<br>Candido<span style="color:var(--orange)">.</span></h2><img src="'+items[5][0]+'" alt="">'+q('.contact').outerHTML+'<div class="counter">PORTFÓLIO / TECHFIX</div></section>'+items.map(([src,name,title,body],i)=>'<section class="sheet"><div class="eyebrow">TechFix / '+name+'</div><h2>'+title+'</h2>'+(i===5?'':'<img src="'+src+'" alt="">')+'<p>'+body+'</p><div class="counter">Pedro Candido • 0'+(i+1)+' / 06</div></section>').join('')
+q('.print').innerHTML='<section class="sheet cover"><div class="eyebrow">Aplicativos e sites</div><h2 style="font-size:78px">Pedro<br>Candido<span style="color:var(--orange)">.</span></h2><img src="'+items[5][0]+'" alt="">'+q('.contact').outerHTML+'<div class="counter">AÇAÍTERIA + TECHFIX</div></section><section class="sheet"><div class="eyebrow">01 / 02 • Aplicação web</div><h2>Copo Roxo</h2><p>Quanto sobra na venda de um açaí? Este protótipo simula o caixa de uma açaíteria.</p><p>Em um copo de 500 ml vendido por R$ 18,00, a base custa R$ 6,50, a embalagem R$ 0,80 e a granola R$ 1,20. Sobram R$ 9,50 antes de taxas, impostos e despesas fixas.</p><a href="https://crzlx.github.io/portfolio/#acai" style="color:#551779;font-weight:800">Simular uma venda ↗</a><div class="counter">Pedro Candido • Exemplo fictício</div></section>'+items.map(([src,name,title,body],i)=>'<section class="sheet"><div class="eyebrow">TechFix / '+name+'</div><h2>'+title+'</h2>'+(i===5?'':'<img src="'+src+'" alt="">')+'<p>'+body+'</p><div class="counter">Pedro Candido • 0'+(i+1)+' / 06</div></section>').join('')
+</script><script>;(()=>{
+const el=id=>document.getElementById(id),fmt=v=>(v/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),items=[['Banana',80],['Granola',120],['Leite em pó',150]],sizes=[[300,12,4],[500,18,6.5],[700,24,9]],orders=[],chosen=new Set()
+let current
+function render(){
+ const fields=['price','baseCost','pack'].map(el),ok=fields.every(x=>x.value!==''&&x.validity.valid)
+ const [v,c,e]=fields.map(x=>Math.round(x.valueAsNumber*100)),cost=c+e+[...chosen].reduce((s,i)=>s+items[i][1],0)
+ el('cost').textContent=ok?fmt(cost):'Confira os valores';el('gain').textContent=ok?fmt(v-cost):'—';el('sell').disabled=!ok
+ const sum=k=>orders.reduce((s,o)=>s+o[k],0),total=sum('v'),spent=sum('cost')
+ el('sales').textContent=fmt(total);el('spent').textContent=fmt(spent);el('balance').textContent=fmt(total-spent)
+ el('count').textContent=orders.length===1?'1 copo vendido':orders.length+' copos vendidos'
+ el('undo').disabled=!orders.length;el('log').replaceChildren()
+ if(!orders.length)el('log').textContent='Sua primeira venda vai aparecer aqui.'
+ for(const order of orders.slice(-8).reverse()){const row=document.createElement('div'),b=document.createElement('b');row.className='between';b.textContent=fmt(order.v);row.append(order.desc,b);el('log').append(row)}
+ return {v,cost,desc:current+' ml · '+el('method').value+[...chosen].map(i=>' · '+items[i][0]).join('')}
+}
+sizes.forEach(([ml,v,c])=>{const btn=document.createElement('button');btn.textContent=ml+' ml';btn.onclick=()=>{current=ml;el('price').value=v.toFixed(2);el('baseCost').value=c.toFixed(2);for(const b of el('sizes').children)b.setAttribute('aria-pressed',b===btn);render()};el('sizes').append(btn)})
+items.forEach(([name,c],i)=>{const btn=document.createElement('button');btn.textContent=name+' + '+fmt(c);btn.setAttribute('aria-pressed','false');btn.onclick=()=>{if(chosen.has(i))chosen.delete(i);else chosen.add(i);btn.setAttribute('aria-pressed',chosen.has(i));render()};el('extras').append(btn)})
+el('acai').oninput=render;el('sell').onclick=()=>{orders.push(render());render()};el('undo').onclick=()=>{orders.pop();render()};el('sizes').children[1].click()
+})()
 </script></body></html>
