@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pedro Candido — Aplicativos e sites</title>
+<meta name="description" content="Portfólio de Pedro Candido. Veja como desenvolvi o TechFix, da interface de monitoramento à automação de tarefas no Linux.">
+<style>
+@font-face{font-family:Manrope;src:url(assets/manrope.ttf) format("truetype");font-weight:200 800;font-display:swap}
+*{box-sizing:border-box}
+:root{--bg:#f6f5ef;--ink:#1b1b19;--orange:#fb4e19;--line:#d5d4ce}
+html{scroll-behavior:smooth}body{background:var(--bg);color:var(--ink);margin:0;font:500 17px/1.55 Manrope,Arial,sans-serif}
+a{color:inherit;text-decoration:none}button{cursor:pointer;font:inherit;color:inherit;background:none;border:none;padding:0}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #2574ef;outline-offset:5px}
+.wrap{width:89%;max-width:1380px;margin:auto}
+header,.between,nav,.brand,.pill,.controls,.row{display:flex;align-items:center}header,.between{justify-content:space-between}header{height:94px;border-bottom:1px solid var(--line)}
+.brand{gap:11px;font-weight:800;font-size:23px;letter-spacing:-1.2px}.brand svg{width:35px;height:34px}
+nav{gap:36px;font-size:14px;font-weight:700}nav a:hover,footer a:hover{text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:7px}
+.pill{border-radius:40px;padding:13px 23px;gap:13px;font-size:14px;font-weight:750;border:1px solid #252522;justify-content:center;transition:background .2s,color .2s,transform .2s}
+.pill:hover,.round:hover{transform:translateY(-2px);background:#ffb296;color:var(--ink)}
+.solid{background:var(--ink);color:white}.play{width:0;height:0;border:6px solid transparent;border-right:none;border-left:10px solid currentColor}
+.eyebrow,.counter{font:600 12px/1.4 'Courier New',monospace;letter-spacing:1.5px;text-transform:uppercase}
+.eyebrow:before{content:"";display:inline-block;width:9px;height:9px;background:var(--orange);margin-right:12px}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;position:relative;min-height:clamp(535px,45vw,750px);padding:34px 0 44px}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.03;letter-spacing:-.065em}
+h1{font-size:clamp(116px,12.8vw,214px);margin:18px 0 22px;font-weight:800;letter-spacing:-.075em}h1 span{color:var(--orange)}
+.intro{z-index:1}.intro p{max-width:490px;font-size:clamp(22px,2.15vw,36px);letter-spacing:-.045em;line-height:1.26;font-weight:600}
+.intro .row{gap:25px;margin-top:36px}.arrow{font-size:21px;line-height:1}.secondary{font-size:14px;font-weight:750;display:inline-flex;gap:9px;align-items:center}.secondary:hover{color:#ae340e}
+.art{position:relative;aspect-ratio:1.22;background:radial-gradient(#d9d8d0 .85px,transparent 1px) center/20px 20px;isolation:isolate}
+canvas{position:absolute;width:100%;height:100%;inset:0;touch-action:pan-y;cursor:default}
+.art:before,.art:after{position:absolute;content:"+";font:18px monospace;color:#797971}.art:after{right:0;bottom:0}
+.artline{position:absolute;bottom:0;left:0;display:flex;align-items:center;gap:10px;font:11px monospace;letter-spacing:1px;background:var(--bg);padding:5px 10px 3px 0}
+.artline button{border:1px solid #aaa99e;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:16px}
+.artline button:hover{background:white}
+.titlebar{border-top:1px solid #bcbcb4;padding:24px 0}
+.counter{color:#5d5e56}
+.case{border-radius:28px;background:#19191c;color:#fbfaf7;overflow:hidden;padding:clamp(25px,4vw,62px);display:grid;grid-template-columns:35% 1fr;gap:5%;align-items:center}
+.case h2{font-size:clamp(55px,6.65vw,104px);margin-bottom:25px}
+.case p{color:#c9c7cc;font-size:clamp(16px,1.27vw,20px);max-width:440px}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin:27px 0 38px}.tags span{border:1px solid #505055;border-radius:30px;padding:5px 12px;font-size:12px}
+.case .pill{background:#fbfaf6;color:var(--ink);border:none}.case .pill:hover{background:#ffae92}
+.shot{position:relative;display:block;width:100%;overflow:hidden;border-radius:14px;box-shadow:0 16px 48px #0005;outline:1px solid #ffffff25;background:#100c19}
+.shot img{width:100%;display:block;aspect-ratio:1.48;object-fit:contain}.zoom{position:absolute;bottom:12px;right:12px;background:#f8f6ef;color:#181715;width:36px;line-height:36px;font-size:22px;border-radius:50%}
+.controls{gap:10px}.round{height:43px;width:43px;border:1px solid #77777c;display:grid;place-items:center;border-radius:50%;font-size:22px;transition:.2s}
+figcaption{margin-top:19px;font-size:14px;font-weight:700;gap:10px}.index{color:#ffa484;font:13px monospace;margin-right:10px}
+.gallery{display:flex;gap:8px;margin-top:18px}.gallery button{height:24px;flex:1;position:relative}.gallery button:before{content:"";position:absolute;inset:10px 0;background:#49494c;border-radius:5px}.gallery button[aria-pressed=true]:before{background:var(--orange)}
+.content{padding:95px 0 105px}.content h2,.about h2{font-size:clamp(43px,5vw,78px);max-width:770px;margin:18px 0 42px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:7%}
+.split h3{font-size:25px;letter-spacing:-.04em;margin-bottom:16px}.split p,.about p{color:#484943;max-width:580px}
+details{border-top:1px solid #c3c3bc}details:last-child{border-bottom:1px solid #c3c3bc}
+.folds{margin-top:54px}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:28px;padding:24px 0;font-size:clamp(20px,2.2vw,33px);letter-spacing:-.045em;font-weight:700}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";margin-left:auto;font:28px monospace;color:#b53306}details[open] summary:after{content:"−"}
+details p{max-width:810px;margin:0 0 30px 48px;color:#474743}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:7%;border-top:1px solid #bbb;padding:55px 0 72px}.about h2{margin-bottom:0}.about p{font-size:20px}.about .pill{margin-top:28px}
+footer{border-top:1px solid #bbb;padding:28px 0 46px;font-size:14px;font-weight:700}
+dialog{background:#141416;color:white;border:0;width:100vw;height:100dvh;max-width:none;max-height:none;padding:0;margin:0;overflow:auto}dialog::backdrop{background:#141416}
+body:has(dialog[open]){overflow:hidden}
+.viewer{min-height:100%;padding:24px 5%;display:flex;flex-direction:column;gap:24px}
+.stage{flex:1;display:grid;grid-template-columns:34% 60%;align-items:center;gap:6%}.stage h2{font-size:clamp(40px,4.8vw,77px);margin:20px 0}.stage p{color:#d5d4d9;font-size:clamp(17px,1.55vw,23px)}
+.stage img{max-width:100%;max-height:72vh;object-fit:contain;border-radius:10px;margin:auto;cursor:zoom-in}
+.stage.big{display:flex}.stage.big article{display:none}.stage.big img{max-height:77vh;cursor:zoom-out}
+.viewer .pill{border-color:#777}.print{display:none}
+@media(max-width:840px){nav{display:none}.case{grid-template-columns:1fr;gap:32px}.case p{max-width:none}.tags{margin:18px 0}.intro .row{gap:16px}.stage{grid-template-columns:1fr;gap:20px;align-content:center}.stage img{max-height:48vh}.hero{min-height:420px}h1{font-size:11.8vw}.intro p{font-size:21px}.intro .pill{padding:12px 17px}}
+@media(max-width:680px){header{height:74px}.brand{font-size:20px}.brand svg{width:28px}.pill{padding:11px 16px;font-size:13px}.hero{display:flex;flex-direction:column;align-items:stretch;padding:44px 0 22px}.intro p{font-size:23px;max-width:380px}.intro .row{margin-top:23px;gap:21px}h1{font-size:26vw;margin:14px 0 17px}.eyebrow,.counter{font-size:11px;letter-spacing:.9px}.art{margin:16px auto 0;width:100%;max-width:420px;aspect-ratio:1.32}.artline{font-size:9px;gap:6px}.artline button{width:30px;height:30px}.case{border-radius:20px;padding:24px 18px 14px}.case h2{margin-bottom:14px}.titlebar{padding:19px 0}.case .round{width:37px;height:37px}.controls{gap:6px}.split,.about{display:block}.split>div+div,.about h2{margin-bottom:22px}.split>div+div{margin-top:30px}.content{padding:64px 0}.folds{margin-top:32px}summary{gap:15px}details p{margin-left:0}.viewer{padding:16px 5%;gap:18px}.stage h2{font-size:35px;margin:10px 0}.viewer .pill{padding:9px 13px}.stage p{font-size:16px}.stage.big{overflow:auto}.stage.big img{max-width:none;width:800px;max-height:none}.stage.big{flex:0 0 auto}.viewer .eyebrow{letter-spacing:0}.viewer .row{flex-wrap:wrap}.about p{font-size:18px}.case figcaption{font-size:12px}.index{display:block;margin-bottom:4px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@page{size:420px 760px;margin:0}
+@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}.wrap,dialog{display:none!important}.print{display:block}.sheet{height:759px;padding:32px;break-after:page;display:flex;flex-direction:column;justify-content:center;gap:24px}.sheet:last-child{break-after:auto}.sheet h2{font-size:44px}.sheet img{width:100%;max-height:328px;object-fit:contain;border-radius:8px}.sheet p{font-size:18px}.sheet .eyebrow{margin-bottom:auto}.sheet .counter{margin-top:auto}.cover h2{font-size:93px}.cover img{max-height:300px}}
+.contact{display:grid;gap:9px;margin:18px 0 28px;font-size:clamp(14px,1.3vw,18px);overflow-wrap:anywhere}.contact a{text-decoration:underline;text-underline-offset:4px}.contact a:hover{color:#af3100}@media(max-width:430px){.brand{font-size:16px;gap:5px}header .pill{padding:0 12px;font-size:13px}footer{font-size:12px}.viewer strong{font-size:13px}}.sheet a{font-size:16px;text-decoration:underline}.stage h2{overflow-wrap:anywhere}@media(max-width:700px){.artline{bottom:-30px}.art{margin-bottom:34px}}@media(max-width:380px){.viewer .pill{padding-inline:10px;font-size:13px}.viewer .controls{gap:6px}}</style></head>
+<body id="topo">
+<div class="wrap">
+<header><a class="brand" href="#topo" aria-label="Pedro Candido, início"><svg viewBox="0 0 36 34" aria-hidden="true"><path d="M0 33 12 1H24L12 33Z" fill="#fa511c"/><path d="M17 22 25 1Q39 3 34 15Q31 23 17 22Z" fill="currentColor"/></svg>Pedro Candido</a>
+<nav><a href="#projeto">Projeto</a><a href="#engenharia">Engenharia</a><a href="#sobre">Sobre</a></nav>
+<button class="pill solid" id="present"><i class="play"></i> Apresentar</button></header>
+<main>
+<section class="hero">
+<div class="intro"><div class="eyebrow">Portfólio de programação</div><h1>Pedro<span>.</span></h1>
+<p>Desenvolvo aplicativos e sites que simplificam tarefas técnicas.</p>
+<div class="row"><a class="pill solid" href="#projeto">Ver projeto <span class="arrow">↓</span></a><a class="secondary" href="#sobre">Sobre mim <span>↗</span></a></div></div>
+<div class="art"><canvas id="knot" aria-hidden="true"></canvas><div class="artline"><button id="spin" aria-label="Pausar animação">Ⅱ</button> FIG. 01 / CANVAS</div></div>
+</section>
+<section id="projeto"><div class="between titlebar"><h2 class="eyebrow">Projeto em destaque</h2><span class="counter">01 / 01</span></div>
+<div class="case"><article><h2>TechFix</h2><p>Um aplicativo para entender o desempenho do computador, revisar ajustes do Windows e decidir o que mudar.</p>
+<div class="tags"><span>Python</span><span>PySide6</span><span>Windows</span><span>Linux</span></div>
+<button class="pill" id="openCase">Explorar projeto <span class="arrow">↗</span></button></article>
+<figure aria-label="Galeria TechFix"><button class="shot" id="openImage" aria-label="Ampliar captura"><img id="image" alt="Visão geral do TechFix" src="assets/market-home.png"><span class="zoom">⤢</span></button>
+<figcaption class="between"><span aria-live="polite"><span id="ix" class="index"></span><span id="caption"></span></span><span class="controls"><button class="round" id="prev" aria-label="Imagem anterior">←</button><button class="round" id="next" aria-label="Próxima imagem">→</button></span></figcaption><div class="gallery"></div></figure></div></section>
+<section class="content" id="engenharia"><div class="eyebrow">Engenharia do projeto</div><h2>O que acontece antes de clicar em “Aplicar”?</h2>
+<div class="split"><div><h3>O problema</h3><p>Uma lista de ajustes diz pouco sobre as consequências de cada escolha. Desativar uma captura de jogo, por exemplo, também impede salvar os últimos momentos de uma partida.</p></div>
+<div><h3>Minha contribuição</h3><p>Desenvolvi a interface em Python e Qt, integrei a leitura do hardware e organizei o fluxo de revisão. Cada cartão explica quando usar o ajuste e o que pode mudar para quem usa o computador.</p></div></div>
+<div class="folds">
+<details open><summary><span class="counter">01</span>Identificar o hardware correto</summary><p>Um adaptador virtual aparecia no lugar da placa de vídeo física. Passei a cruzar os dados do Windows com a identificação do adaptador ativo. A coleta roda em segundo plano e a interface sinaliza quando um sensor não fornece leitura.</p></details>
+<details><summary><span class="counter">02</span>Revisar e restaurar</summary><p>Separei as sugestões do catálogo manual. Antes de uma mudança, o aplicativo verifica conflitos e guarda os valores anteriores. Na restauração, preserva alterações externas. Testei esse fluxo por simulação, incluindo falhas parciais.</p></details>
+<details><summary><span class="counter">03</span>Comparar jogos com o PC</summary><p>Organizei nove fichas de jogos em cinco faixas de hardware. O usuário pode consultar qualquer faixa. Separei os requisitos publicados, as projeções do modelo FPS Forecast e os valores que a pessoa mede no próprio jogo.</p></details>
+<details><summary><span class="counter">04</span>Automatizar a manutenção no Linux</summary><p>Criei uma edição pessoal para Lubuntu com Python e Tkinter. Empacotei o aplicativo em .deb e integrei o APT, o Snap e a autorização do sistema. A prévia é conferida novamente antes da atualização. Validei o pacote e simulei as operações. A instalação em um notebook com Lubuntu ainda precisa de validação nativa.</p></details>
+</div></section>
+<section class="about" id="sobre"><div><div class="eyebrow">Sobre mim</div><h2>Pedro Candido</h2></div><div><p>Gosto de acompanhar uma ideia desde a primeira tela até o instalador. No TechFix, isso significou desenhar interações, lidar com diferentes configurações de hardware e testar o que acontece quando uma operação falha.</p><div class="contact"><a href="https://github.com/crzlx">GitHub / crzlx ↗</a><a href="mailto:pedroscandido289@gmail.com">pedroscandido289@gmail.com ↗</a></div><button class="pill" id="again"><i class="play"></i> Iniciar apresentação</button></div></section>
+</main><footer class="between"><span>Pedro Candido / Portfólio</span><a href="#topo">Voltar ao topo ↑</a></footer></div>
+<dialog aria-label="Apresentação do TechFix" id="viewer"><div class="viewer"><div class="between"><strong>Pedro Candido / TechFix</strong><button id="close" class="pill">Fechar ×</button></div><div class="stage"><article aria-live="polite"><div class="eyebrow" id="kind"></div><h2 id="heading"></h2><p id="story"></p></article><img id="slide" alt=""></div>
+<div class="between"><span class="controls"><button id="back" class="round" aria-label="Slide anterior">←</button><span id="num"></span><button id="forward" class="round" aria-label="Próximo slide">→</button></span><button id="enlarge" class="pill">Ampliar</button></div></div></dialog>
+<div class="print"></div>
+<script>const $=id=>document.getElementById(id), q=s=>document.querySelector(s)
+const canvas=$('knot'),ctx=canvas.getContext('2d')
+let running=!matchMedia('(prefers-reduced-motion: reduce)').matches,phase=0,visible=true
+function draw(){
+ const w=canvas.width,h=canvas.height,s=Math.min(w/7.5,h/7.88)
+ ctx.clearRect(0,0,w,h);ctx.setTransform(s,0,0,s,w/2,h*.49)
+ const angle=-.32+.15*Math.sin(phase),a=Math.cos(angle),b=Math.sin(angle),tilt=.45*Math.cos(phase)
+ function at(t){
+ const x=Math.sin(t)+2*Math.sin(2*t),y=Math.cos(t)-2*Math.cos(2*t)+.46,z=-1.55*Math.sin(3*t)
+ const u=x*Math.cos(tilt)+z*Math.sin(tilt)
+ return [a*u-b*y,b*u+a*y,z*Math.cos(tilt)-x*Math.sin(tilt)]}
+ const points=Array.from({length:300},(_,i)=>{const t=i*Math.PI/150;return [...at(t),...at(t+.001)]})
+ points.sort((a,b)=>a[2]-b[2])
+ for(const [x,y,z,u,v,l] of points){
+ const dx=u-x,dy=v-y,dz=l-z,r=.76+.035*z
+ const g=ctx.createLinearGradient(x-r*.4,y-r*.89,x+r*.4,y+r*.89)
+ ;['#ffba70','#ff6818','#ff4000','#e02a00','#671307','#1a100e'].forEach((c,i)=>g.addColorStop(i/5,c))
+ ctx.beginPath();ctx.ellipse(x,y,r*(.14+.86*Math.abs(dz)/Math.hypot(dx,dy,dz)),r,Math.atan2(dy,dx),0,2*Math.PI)
+ ctx.fillStyle=g;ctx.fill();ctx.lineWidth=.012;ctx.strokeStyle='rgba(66,12,0,.61)';ctx.stroke()
+ }
+ ctx.resetTransform()
+}
+function size(){canvas.width=1150;canvas.height=950;draw()}
+size()
+function label(){$('spin').textContent=running?'Ⅱ':'▶';$('spin').ariaLabel=running?'Pausar animação':'Animar ilustração'}
+label();$('spin').onclick=()=>{running=!running;label()}
+new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(canvas)
+let last=0
+function tick(t){if(running&&visible&&!$('viewer').open&&t-last>40){phase+=.025;draw();last=t}requestAnimationFrame(tick)}
+requestAnimationFrame(tick)
+const items=[
+['assets/market-home.png','Visão geral','Por onde começar?','Criei o TechFix para reunir diagnóstico e ajustes do computador. A tela inicial identifica os componentes e oferece pontos de partida conforme a tarefa.'],
+['assets/new-Completalibrary.png','Ajustes','Escolhas informadas','Organizei 164 ajustes da edição Completa por risco. Separei sugestões e seleção manual. Simulei mudanças, falhas parciais e restauração para testar a recuperação.'],
+['assets/market-detail0.png','Monitoramento','Dados ao vivo','Leio métricas em segundo plano. Um clique no componente abre sua ficha técnica. Quando o sistema não fornece uma leitura, a interface mostra um traço em vez de inventar um valor.'],
+['assets/new-Gamer1.png','Jogos','O jogo roda?','Coloquei os requisitos mínimos e recomendados ao lado dos dados do PC. Cada uma das nove entradas permite consultar sugestões para cinco faixas de hardware.'],
+['assets/new-Completa2.png','Previsões','Estimativa ou medição?','Identifiquei as projeções do FPS Forecast e as condições de cada cenário. Para conferir o resultado no próprio PC, a pessoa pode registrar as taxas de quadros observadas durante a partida.'],
+[canvas.toDataURL(),'Linux','Do clique ao pacote',q('details:last-child p').textContent]]
+const dots=items.slice(0,5).map(([src,name],i)=>{const b=document.createElement('button');b.ariaLabel='Ver '+name;b.onclick=()=>show(i);q('.gallery').append(b);return b})
+let idx=0,pos=0
+function show(i){idx=(i+5)%5;const [src,name,title]=items[idx];$('image').src=src;$('image').alt='TechFix • '+name+' — '+title;$('ix').textContent='0'+(idx+1)+' / 05  ';$('caption').textContent=name;dots.forEach((b,j)=>b.setAttribute('aria-pressed',j===idx))}
+show(0);$('next').onclick=()=>show(idx+1);$('prev').onclick=()=>show(idx-1)
+const viewer=$('viewer'),stage=q('.stage')
+function zoom(big){stage.classList.toggle('big',big);$('enlarge').textContent=big?'Reduzir':'Ampliar';stage.scrollLeft=0}
+function openSlide(i,big=false){
+ pos=(i+items.length)%items.length
+ const [src,name,title,body]=items[pos]
+ $('kind').textContent=name;$('heading').textContent=title;$('story').textContent=body;$('slide').src=src;$('slide').alt=pos===5?'Ilustração abstrata':'TechFix • '+name
+ $('num').textContent='0'+(pos+1)+' / 06';zoom(big)
+ if(!viewer.open)viewer.showModal();viewer.scrollTop=0
+}
+for(const id of ['again','present','openCase'])$(id).onclick=()=>openSlide(0)
+$('openImage').onclick=()=>openSlide(idx,true)
+$('close').onclick=()=>viewer.close()
+$('back').onclick=()=>openSlide(pos-1);$('forward').onclick=()=>openSlide(pos+1)
+$('slide').onclick=$('enlarge').onclick=()=>zoom(!stage.classList.contains('big'))
+viewer.onkeydown=e=>{if(e.key==='ArrowRight')openSlide(pos+1);if(e.key==='ArrowLeft')openSlide(pos-1)}
+q('.print').innerHTML='<section class="sheet cover"><div class="eyebrow">Aplicativos e sites</div><h2 style="font-size:78px">Pedro<br>Candido<span style="color:var(--orange)">.</span></h2><img src="'+items[5][0]+'" alt="">'+q('.contact').outerHTML+'<div class="counter">PORTFÓLIO / TECHFIX</div></section>'+items.map(([src,name,title,body],i)=>'<section class="sheet"><div class="eyebrow">TechFix / '+name+'</div><h2>'+title+'</h2>'+(i===5?'':'<img src="'+src+'" alt="">')+'<p>'+body+'</p><div class="counter">Pedro Candido • 0'+(i+1)+' / 06</div></section>').join('')
+</script></body></html>
