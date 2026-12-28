@@ -89,26 +89,46 @@ h1{font-size:clamp(38px,5.1vw,78px);font-weight:750;letter-spacing:-.055em;margi
 @media(max-width:680px){#theme span{display:none}.tools{gap:8px}#theme{padding:9px}.brand{font-size:16px}header .pill{height:39px;gap:7px;padding:0 12px;font-size:13px}h1{font-size:clamp(34px,10vw,50px)}.intro .row{gap:16px}.intro p{font-size:19px}}
 @media(max-width:375px){.brand{font-size:15px}header .play{display:none}header .pill{padding:0 9px}.tools{gap:5px}.intro .row{gap:11px}}
 @media print{:root,:root[data-theme=light]{color-scheme:light;--bg:#faf8ff;--ink:#1b112c;--copy:#534866;--accent:#7435c7}body{transition:none}}
+
+#copo-roxo{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,28%);align-items:center;gap:6%;padding:clamp(24px,3vw,46px) clamp(25px,4vw,62px);margin-top:24px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(110deg,#9454e80e,transparent);scroll-margin-top:24px}
+#copo-roxo img{display:block;border-radius:12px;width:100%;height:auto;border:1px solid var(--line)}
+#copo-roxo h2{font-size:clamp(30px,3vw,44px);margin:16px 0 10px;letter-spacing:-.045em}
+#copo-roxo p{color:var(--copy);font-size:16px;max-width:65ch;line-height:1.6}
+#copo-roxo a{margin-top:17px;padding-block:4px}
+#copo-roxo a:hover{text-decoration:underline;text-underline-offset:5px}
+#copo-roxo .eyebrow{color:var(--accent)}
+#copo-roxo .between{gap:10px;flex-wrap:wrap}
+@media(max-width:680px){#copo-roxo{grid-template-columns:1fr;gap:18px;padding:22px 18px;border-radius:20px;margin-top:18px}#copo-roxo img{max-width:360px;justify-self:center}#copo-roxo .counter{letter-spacing:0}#copo-roxo p{font-size:15px}}
 </style></head>
 <body id="topo">
 <div class="wrap">
 <header><a class="brand" href="#topo" aria-label="Pedro Cândido, início">Pedro Cândido</a>
-<nav><a href="#projeto">Projeto</a><a href="#engenharia">Engenharia</a><a href="#sobre">Sobre</a></nav>
+<nav><a href="#projeto">Projetos</a><a href="#engenharia">Engenharia</a><a href="#sobre">Sobre</a></nav>
 <div class="tools"><button id="theme" type="button" aria-label="Ativar tema claro"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path class="moon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><span>Tema claro</span></button><button class="pill solid" id="present"><i class="play"></i> Apresentar</button></div></header>
 <main>
 <section class="hero">
 <div class="intro"><div class="eyebrow">Portfólio de programação</div><h1>Pedro Cândido</h1>
 <p>Desenvolvo aplicativos e sites que simplificam tarefas técnicas.</p>
-<div class="row"><a class="pill solid" href="#projeto">Ver projeto <span class="arrow">↓</span></a><a class="secondary" href="#sobre">Sobre mim <span>↗</span></a></div></div>
+<div class="row"><a class="pill solid" href="#projeto">Ver projetos <span class="arrow">↓</span></a><a class="secondary" href="#sobre">Sobre mim <span>↗</span></a></div></div>
 <div class="art"><canvas id="knot" aria-hidden="true"></canvas><div class="artline"><button id="spin" aria-label="Pausar animação">Ⅱ</button> FIG. 01 / CANVAS</div></div>
 </section>
-<section id="projeto"><div class="between titlebar"><h2 class="eyebrow">Projeto em destaque</h2><span class="counter">01 / 01</span></div>
+<section id="projeto"><div class="between titlebar"><h2 class="eyebrow">Projeto em destaque</h2><span class="counter">01 / 02</span></div>
 <div class="case"><article><h2>TechFix</h2><p>Um aplicativo para entender o desempenho do computador, revisar ajustes do Windows e decidir o que mudar.</p>
 <div class="tags"><span>Python</span><span>PySide6</span><span>Windows</span><span>Linux</span></div>
 <button class="pill" id="openCase">Explorar projeto <span class="arrow">↗</span></button></article>
 <figure aria-label="Galeria TechFix"><button class="shot" id="openImage" aria-label="Ampliar captura"><img id="image" alt="Visão geral do TechFix" src="assets/market-home.png"><span class="zoom">⤢</span></button>
 <figcaption class="between"><span aria-live="polite"><span id="ix" class="index"></span><span id="caption"></span></span><span class="controls"><button class="round" id="prev" aria-label="Imagem anterior">←</button><button class="round" id="next" aria-label="Próxima imagem">→</button></span></figcaption><div class="gallery"></div></figure></div></section>
-<section class="content" id="engenharia"><div class="eyebrow">Engenharia do projeto</div><h2>O que acontece antes de clicar em “Aplicar”?</h2>
+
+<article id="copo-roxo" aria-labelledby="copo-title">
+<div class="mini-info">
+<div class="between"><span class="eyebrow">Sistemas comerciais</span><span class="counter">02 / 02</span></div>
+<h2 id="copo-title">Copo Roxo</h2>
+<p>Desenvolvi um protótipo de caixa para uma açaíteria. Dá para montar pedidos, calcular o troco e conferir as vendas por forma de pagamento no fechamento.</p>
+<a class="secondary" href="https://crzlx.github.io/copo-roxo/" target="_blank" rel="noopener noreferrer">Testar demonstração <span aria-hidden="true">↗</span></a>
+</div>
+<img src="assets/copo-roxo.png" width="1280" height="913" loading="lazy" alt="Copo Roxo com um pedido de açaí de 500 ml, granola e cálculo de troco">
+</article>
+<section class="content" id="engenharia"><div class="eyebrow">Engenharia do TechFix</div><h2>O que acontece antes de clicar em “Aplicar”?</h2>
 <div class="split"><div><h3>O problema</h3><p>Uma lista de ajustes diz pouco sobre as consequências de cada escolha. Desativar uma captura de jogo, por exemplo, também impede salvar os últimos momentos de uma partida.</p></div>
 <div><h3>Minha contribuição</h3><p>Desenvolvi a interface em Python e Qt, integrei a leitura do hardware e organizei o fluxo de revisão. Cada cartão explica quando usar o ajuste e o que pode mudar para quem usa o computador.</p></div></div>
 <div class="folds">
@@ -187,5 +207,7 @@ $('close').onclick=()=>viewer.close()
 $('back').onclick=()=>openSlide(pos-1);$('forward').onclick=()=>openSlide(pos+1)
 $('slide').onclick=$('enlarge').onclick=()=>zoom(!stage.classList.contains('big'))
 viewer.onkeydown=e=>{if(e.key==='ArrowRight')openSlide(pos+1);if(e.key==='ArrowLeft')openSlide(pos-1)}
-q('.print').innerHTML='<section class="sheet cover"><div class="eyebrow">Aplicativos e sites</div><h2 style="font-size:46px">Pedro Cândido</h2><img src="'+items[5][0]+'" alt="">'+q('.contact').outerHTML+'<div class="counter">PORTFÓLIO / TECHFIX</div></section>'+items.map(([src,name,title,body],i)=>'<section class="sheet"><div class="eyebrow">TechFix / '+name+'</div><h2>'+title+'</h2>'+(i===5?'':'<img src="'+src+'" alt="">')+'<p>'+body+'</p><div class="counter">Pedro Cândido • 0'+(i+1)+' / 06</div></section>').join('')
+q('.print').innerHTML='<section class="sheet cover"><div class="eyebrow">Aplicativos e sites</div><h2 style="font-size:46px">Pedro Cândido</h2><img src="'+items[5][0]+'" alt="">'+q('.contact').outerHTML+'<div class="counter">PORTFÓLIO / PROJETOS</div></section>'+items.map(([src,name,title,body],i)=>'<section class="sheet"><div class="eyebrow">TechFix / '+name+'</div><h2>'+title+'</h2>'+(i===5?'':'<img src="'+src+'" alt="">')+'<p>'+body+'</p><div class="counter">Pedro Cândido • 0'+(i+1)+' / 06</div></section>').join('')
+
+q('.print').insertAdjacentHTML('beforeend','<section class="sheet"><div class="eyebrow">Sistemas comerciais</div><h2>Copo Roxo</h2><img src="assets/copo-roxo.png" alt="Copo Roxo com um pedido de açaí de 500 ml, granola e cálculo de troco"><p>Desenvolvi um protótipo de caixa para uma açaíteria. Dá para montar pedidos, calcular o troco e conferir as vendas por forma de pagamento no fechamento.</p><a href="https://crzlx.github.io/copo-roxo/">Testar demonstração ↗</a><div class="counter">Pedro Cândido • Aplicação web</div></section>')
 </script></body></html>
