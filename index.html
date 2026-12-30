@@ -99,11 +99,18 @@ h1{font-size:clamp(38px,5.1vw,78px);font-weight:750;letter-spacing:-.055em;margi
 :is(#copo-roxo,#rabisco,#lembra,#orca-facil) .eyebrow{color:var(--accent)}
 :is(#copo-roxo,#rabisco,#lembra,#orca-facil) .between{gap:10px;flex-wrap:wrap}
 @media(max-width:850px){:is(#copo-roxo,#rabisco,#lembra,#orca-facil){grid-template-columns:1fr;gap:18px;padding:22px 18px;border-radius:20px;margin-top:18px}:is(#copo-roxo,#rabisco,#lembra,#orca-facil) img{max-width:520px;justify-self:center}:is(#copo-roxo,#rabisco,#lembra,#orca-facil) .counter{letter-spacing:0}:is(#copo-roxo,#rabisco,#lembra,#orca-facil) p{font-size:15px}}
+ .origins summary small{display:block;font-size:16px;letter-spacing:0;color:var(--copy);font-weight:500;margin-top:4px}
+.origins summary:hover,.origins summary:focus-visible,.origins details[open] summary,.origins .counter{color:var(--accent)}
+.origins summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.origins summary:after{padding-right:4px}
+.origins details p{max-width:68ch;margin-left:48px}
+@media(max-width:680px){.origins details p{margin-left:0}.origins summary small{font-size:14px}}
+@media(min-width:841px) and (max-width:1050px){nav{gap:15px;font-size:13px}}
 </style></head>
 <body id="topo">
 <div class="wrap">
 <header><a class="brand" href="#topo" aria-label="Pedro Cândido, início">Pedro Cândido</a>
-<nav><a href="#projeto">Projetos</a><a href="#sobre">Sobre</a></nav>
+<nav><a href="#projeto">Projetos</a><a href="#historias">Inspirações</a><a href="#sobre">Sobre</a></nav>
 <div class="tools"><button id="theme" type="button" aria-label="Ativar tema claro"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path class="moon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><span>Tema claro</span></button><button class="pill solid" id="present"><i class="play"></i> Apresentar</button></div></header>
 <main>
 <section class="hero">
@@ -155,6 +162,13 @@ h1{font-size:clamp(38px,5.1vw,78px);font-weight:750;letter-spacing:-.055em;margi
 </div>
 <img src="assets/orca-facil.png" width="1360" height="970" loading="lazy" alt="Orçamento de assistência técnica com peças, mão de obra e prévia do documento">
 </article>
+<section class="content origins" id="historias" aria-labelledby="origens"><div class="eyebrow">Inspirações</div><h2 id="origens">Por trás dos projetos</h2><div class="folds">
+<details open><summary><span class="counter">01</span><span>TechFix<small>Da bancada para o aplicativo</small></span></summary><p>O TechFix leva o nome da minha assistência técnica. Na bancada, lido com computadores de configurações bem diferentes e preciso decidir quais ajustes fazem sentido para cada máquina. Quis transformar essa experiência em um produto que eu pudesse oferecer também a quem prefere cuidar do próprio PC. Por isso, organizei os ajustes por finalidade e nível de risco, com explicações para ajudar a pessoa a decidir o que aplicar.</p></details>
+<details><summary><span class="counter">02</span><span>Copo Roxo<small>Um turno visto do balcão</small></span></summary><p>Sempre gostei de desenvolver sistemas comerciais. Entre os pedidos que recebo, uma questão me interessa em especial. Como registrar uma venda sem atrapalhar o atendimento? Escolhi uma açaiteria para explorar essa ideia. Um adicional muda o preço, precisa aparecer na comanda e consome estoque. Foi seguindo o caminho de um único copo que desenhei o fluxo do pedido até o fechamento do caixa.</p></details>
+<details><summary><span class="counter">03</span><span>Rabisco<small>Meu jeito de fazer anotações</small></span></summary><p>Gosto de fazer anotações e nem sempre consigo explicar uma ideia só com palavras. Às vezes, um desenho ao lado de uma frase resolve. Foi assim que pensei no Rabisco, um caderno em que posso escolher a letra, desenhar e destacar trechos com adesivos. A possibilidade de juntar fotos e áudios surgiu da mesma vontade de guardar o contexto da ideia na própria página.</p></details>
+<details><summary><span class="counter">04</span><span>Lembra<small>Um alarme que avisa a tempo</small></span></summary><p>Tenho facilidade para esquecer compromissos. Se um alarme toca às duas para uma reunião às duas, já perdi o tempo de me preparar. Criei o Lembra para escolher quando quero receber o primeiro aviso e com que frequência ele deve se repetir. Também separei as tarefas do dia dos eventos futuros, para conseguir planejar a semana sem perder de vista o que preciso fazer hoje.</p></details>
+<details><summary><span class="counter">05</span><span>OrçaFácil<small>Do orçamento ao recibo</small></span></summary><p>Na minha assistência técnica, os dados que anoto ao receber um aparelho voltam a aparecer no orçamento, na ordem de serviço e no recibo. Queria evitar preencher as mesmas informações a cada etapa e diminuir a chance de errar na hora de copiar. Esse foi o ponto de partida do OrçaFácil. Depois, adaptei os campos para que um comerciante ou outro prestador de serviços também pudesse usar o mesmo fluxo.</p></details>
+</div></section>
 <section class="about" id="sobre"><div><div class="eyebrow">Sobre mim</div><h2>Pedro Cândido</h2></div><div><p>Desenvolvo sites e aplicativos para pequenas empresas e profissionais autônomos. Minha experiência com assistência técnica me ensinou a começar pelo dia a dia de quem vai usar o sistema. No OrçaFácil, por exemplo, o cliente é cadastrado uma vez e os mesmos dados acompanham o orçamento, a ordem de serviço e o recibo.</p><div class="contact"><a href="https://github.com/crzlx">GitHub / crzlx ↗</a><a href="mailto:pedroscandido289@gmail.com">pedroscandido289@gmail.com ↗</a></div></div></section>
 </main><footer class="between"><span>Pedro Cândido / Portfólio</span><a href="#topo">Voltar ao topo ↑</a></footer></div>
 <dialog aria-label="Apresentação do TechFix" id="viewer"><div class="viewer"><div class="between"><strong>Pedro Cândido / TechFix</strong><button id="close" class="pill">Fechar ×</button></div><div class="stage"><article aria-live="polite"><div class="eyebrow" id="kind"></div><h2 id="heading"></h2><p id="story"></p></article><img id="slide" alt=""></div>
