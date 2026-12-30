@@ -90,15 +90,15 @@ h1{font-size:clamp(38px,5.1vw,78px);font-weight:750;letter-spacing:-.055em;margi
 @media(max-width:375px){.brand{font-size:15px}header .play{display:none}header .pill{padding:0 9px}.tools{gap:5px}.intro .row{gap:11px}}
 @media print{:root,:root[data-theme=light]{color-scheme:light;--bg:#faf8ff;--ink:#1b112c;--copy:#534866;--accent:#7435c7}body{transition:none}}
 
-:is(#copo-roxo,#rabisco){display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,42%);align-items:center;gap:6%;padding:clamp(24px,3vw,46px) clamp(25px,4vw,62px);margin-top:24px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(110deg,#9454e80e,transparent);scroll-margin-top:24px}
-:is(#copo-roxo,#rabisco) img{display:block;border-radius:12px;width:100%;height:auto;border:1px solid var(--line)}
-:is(#copo-roxo,#rabisco) h2{font-size:clamp(30px,3vw,44px);margin:16px 0 10px;letter-spacing:-.045em}
-:is(#copo-roxo,#rabisco) p{color:var(--copy);font-size:16px;max-width:65ch;line-height:1.6}
-:is(#copo-roxo,#rabisco) a{margin-top:17px;padding-block:4px}
-:is(#copo-roxo,#rabisco) a:hover{text-decoration:underline;text-underline-offset:5px}
-:is(#copo-roxo,#rabisco) .eyebrow{color:var(--accent)}
-:is(#copo-roxo,#rabisco) .between{gap:10px;flex-wrap:wrap}
-@media(max-width:850px){:is(#copo-roxo,#rabisco){grid-template-columns:1fr;gap:18px;padding:22px 18px;border-radius:20px;margin-top:18px}:is(#copo-roxo,#rabisco) img{max-width:520px;justify-self:center}:is(#copo-roxo,#rabisco) .counter{letter-spacing:0}:is(#copo-roxo,#rabisco) p{font-size:15px}}
+:is(#copo-roxo,#rabisco,#lembra){display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,42%);align-items:center;gap:6%;padding:clamp(24px,3vw,46px) clamp(25px,4vw,62px);margin-top:24px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(110deg,#9454e80e,transparent);scroll-margin-top:24px}
+:is(#copo-roxo,#rabisco,#lembra) img{display:block;border-radius:12px;width:100%;height:auto;border:1px solid var(--line)}
+:is(#copo-roxo,#rabisco,#lembra) h2{font-size:clamp(30px,3vw,44px);margin:16px 0 10px;letter-spacing:-.045em}
+:is(#copo-roxo,#rabisco,#lembra) p{color:var(--copy);font-size:16px;max-width:65ch;line-height:1.6}
+:is(#copo-roxo,#rabisco,#lembra) a{margin-top:17px;padding-block:4px}
+:is(#copo-roxo,#rabisco,#lembra) a:hover{text-decoration:underline;text-underline-offset:5px}
+:is(#copo-roxo,#rabisco,#lembra) .eyebrow{color:var(--accent)}
+:is(#copo-roxo,#rabisco,#lembra) .between{gap:10px;flex-wrap:wrap}
+@media(max-width:850px){:is(#copo-roxo,#rabisco,#lembra){grid-template-columns:1fr;gap:18px;padding:22px 18px;border-radius:20px;margin-top:18px}:is(#copo-roxo,#rabisco,#lembra) img{max-width:520px;justify-self:center}:is(#copo-roxo,#rabisco,#lembra) .counter{letter-spacing:0}:is(#copo-roxo,#rabisco,#lembra) p{font-size:15px}}
 </style></head>
 <body id="topo">
 <div class="wrap">
@@ -112,7 +112,7 @@ h1{font-size:clamp(38px,5.1vw,78px);font-weight:750;letter-spacing:-.055em;margi
 <div class="row"><a class="pill solid" href="#projeto">Ver projetos <span class="arrow">↓</span></a><a class="secondary" href="#sobre">Sobre mim <span>↗</span></a></div></div>
 <div class="art"><canvas id="knot" aria-hidden="true"></canvas><div class="artline"><button id="spin" aria-label="Pausar animação">Ⅱ</button> FIG. 01 / CANVAS</div></div>
 </section>
-<section id="projeto"><div class="between titlebar"><h2 class="eyebrow">Projeto em destaque</h2><span class="counter">01 / 03</span></div>
+<section id="projeto"><div class="between titlebar"><h2 class="eyebrow">Projeto em destaque</h2><span class="counter">01 / 04</span></div>
 <div class="case"><article><h2>TechFix</h2><p>Um aplicativo para entender o desempenho do computador, revisar ajustes do Windows e decidir o que mudar.</p>
 <div class="tags"><span>Python</span><span>PySide6</span><span>Windows</span><span>Linux</span></div>
 <button class="pill" id="openCase">Explorar projeto <span class="arrow">↗</span></button></article>
@@ -121,7 +121,7 @@ h1{font-size:clamp(38px,5.1vw,78px);font-weight:750;letter-spacing:-.055em;margi
 
 <article id="copo-roxo" aria-labelledby="copo-title">
 <div class="mini-info">
-<div class="between"><span class="eyebrow">Sistemas comerciais</span><span class="counter">02 / 03</span></div>
+<div class="between"><span class="eyebrow">Sistemas comerciais</span><span class="counter">02 / 04</span></div>
 <h2 id="copo-title">Copo Roxo</h2>
 <p>Criei um sistema de demonstração para uma açaiteria, do pedido no balcão ao fechamento do caixa. Em três turnos simulados, dá para acompanhar o preparo, conferir o estoque e consultar um assistente local sobre as vendas do turno.</p>
 <a class="secondary" href="https://crzlx.github.io/copo-roxo/" target="_blank" rel="noopener noreferrer">Testar demonstração <span aria-hidden="true">↗</span></a>
@@ -130,12 +130,21 @@ h1{font-size:clamp(38px,5.1vw,78px);font-weight:750;letter-spacing:-.055em;margi
 </article>
 <article id="rabisco" aria-labelledby="rabisco-title">
 <div class="mini-info">
-<div class="between"><span class="eyebrow">Produtividade</span><span class="counter">03 / 03</span></div>
+<div class="between"><span class="eyebrow">Produtividade</span><span class="counter">03 / 04</span></div>
 <h2 id="rabisco-title">Rabisco</h2>
 <p>Protótipo de caderno digital que combina texto, desenho livre e adesivos na mesma página. Dá para tirar fotos, anexar áudios e enviar uma cópia da nota para outra pessoa abrir no Rabisco.</p>
 <a class="secondary" href="https://crzlx.github.io/rabisco/" target="_blank" rel="noopener noreferrer">Testar demonstração <span aria-hidden="true">↗</span></a>
 </div>
 <img src="assets/rabisco-midia.png" width="1280" height="900" loading="lazy" alt="Nota ilustrada no Rabisco com lista de atividades e uma xícara desenhada à mão">
+</article>
+<article id="lembra" aria-labelledby="lembra-title">
+<div class="mini-info">
+<div class="between"><span class="eyebrow">Organização pessoal</span><span class="counter">04 / 04</span></div>
+<h2 id="lembra-title">Lembra</h2>
+<p>Agenda pessoal para separar tarefas diárias de eventos. Dá para marcar compromissos urgentes, escolher quando o primeiro aviso toca e repetir o alarme até a hora marcada.</p>
+<a class="secondary" href="https://crzlx.github.io/lembra/" target="_blank" rel="noopener noreferrer">Testar demonstração <span aria-hidden="true">↗</span></a>
+</div>
+<img src="assets/lembra.png" width="1280" height="910" loading="lazy" alt="Agenda do Lembra com uma tarefa urgente às 14h e avisos a cada cinco minutos">
 </article>
 <section class="about" id="sobre"><div><div class="eyebrow">Sobre mim</div><h2>Pedro Cândido</h2></div><div><p>Gosto de acompanhar uma ideia desde a primeira tela até o instalador. No TechFix, isso significou desenhar interações, lidar com diferentes configurações de hardware e testar o que acontece quando uma operação falha.</p><div class="contact"><a href="https://github.com/crzlx">GitHub / crzlx ↗</a><a href="mailto:pedroscandido289@gmail.com">pedroscandido289@gmail.com ↗</a></div></div></section>
 </main><footer class="between"><span>Pedro Cândido / Portfólio</span><a href="#topo">Voltar ao topo ↑</a></footer></div>
@@ -211,4 +220,5 @@ q('.print').innerHTML='<section class="sheet cover"><div class="eyebrow">Aplicat
 
 q('.print').insertAdjacentHTML('beforeend','<section class="sheet"><div class="eyebrow">Sistemas comerciais</div><h2>Copo Roxo</h2><img src="assets/copo-roxo-painel.png" alt="Painel do Copo Roxo com 120 pedidos simulados, fila de preparo, estoque e faturamento"><p>Criei um sistema de demonstração para uma açaiteria, do pedido no balcão ao fechamento do caixa. Em três turnos simulados, dá para acompanhar o preparo, conferir o estoque e consultar um assistente local sobre as vendas do turno.</p><a href="https://crzlx.github.io/copo-roxo/">Testar demonstração ↗</a><div class="counter">Pedro Cândido • Aplicação web</div></section>')
 q('.print').insertAdjacentHTML('beforeend','<section class="sheet"><div class="eyebrow">Produtividade</div><h2>Rabisco</h2><img src="assets/rabisco-midia.png" alt="Nota ilustrada no Rabisco com lista de atividades e uma xícara desenhada à mão"><p>Protótipo de caderno digital que combina texto, desenho livre e adesivos na mesma página. Dá para tirar fotos, anexar áudios e enviar uma cópia da nota para outra pessoa abrir no Rabisco.</p><a href="https://crzlx.github.io/rabisco/">Testar demonstração ↗</a><div class="counter">Pedro Cândido • Protótipo web</div></section>')
+q('.print').insertAdjacentHTML('beforeend','<section class="sheet"><div class="eyebrow">Organização pessoal</div><h2>Lembra</h2><img src="assets/lembra.png" alt="Agenda do Lembra com uma tarefa urgente às 14h e avisos a cada cinco minutos"><p>Agenda pessoal para separar tarefas diárias de eventos. Dá para marcar compromissos urgentes, escolher quando o primeiro aviso toca e repetir o alarme até a hora marcada.</p><a href="https://crzlx.github.io/lembra/">Testar demonstração ↗</a><div class="counter">Pedro Cândido • Protótipo web</div></section>')
 </script></body></html>
