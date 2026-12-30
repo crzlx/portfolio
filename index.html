@@ -90,7 +90,7 @@ h1{font-size:clamp(38px,5.1vw,78px);font-weight:750;letter-spacing:-.055em;margi
 @media(max-width:375px){.brand{font-size:15px}header .play{display:none}header .pill{padding:0 9px}.tools{gap:5px}.intro .row{gap:11px}}
 @media print{:root,:root[data-theme=light]{color-scheme:light;--bg:#faf8ff;--ink:#1b112c;--copy:#534866;--accent:#7435c7}body{transition:none}}
 
-#copo-roxo{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,28%);align-items:center;gap:6%;padding:clamp(24px,3vw,46px) clamp(25px,4vw,62px);margin-top:24px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(110deg,#9454e80e,transparent);scroll-margin-top:24px}
+#copo-roxo{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,42%);align-items:center;gap:6%;padding:clamp(24px,3vw,46px) clamp(25px,4vw,62px);margin-top:24px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(110deg,#9454e80e,transparent);scroll-margin-top:24px}
 #copo-roxo img{display:block;border-radius:12px;width:100%;height:auto;border:1px solid var(--line)}
 #copo-roxo h2{font-size:clamp(30px,3vw,44px);margin:16px 0 10px;letter-spacing:-.045em}
 #copo-roxo p{color:var(--copy);font-size:16px;max-width:65ch;line-height:1.6}
@@ -98,7 +98,7 @@ h1{font-size:clamp(38px,5.1vw,78px);font-weight:750;letter-spacing:-.055em;margi
 #copo-roxo a:hover{text-decoration:underline;text-underline-offset:5px}
 #copo-roxo .eyebrow{color:var(--accent)}
 #copo-roxo .between{gap:10px;flex-wrap:wrap}
-@media(max-width:680px){#copo-roxo{grid-template-columns:1fr;gap:18px;padding:22px 18px;border-radius:20px;margin-top:18px}#copo-roxo img{max-width:360px;justify-self:center}#copo-roxo .counter{letter-spacing:0}#copo-roxo p{font-size:15px}}
+@media(max-width:850px){#copo-roxo{grid-template-columns:1fr;gap:18px;padding:22px 18px;border-radius:20px;margin-top:18px}#copo-roxo img{max-width:520px;justify-self:center}#copo-roxo .counter{letter-spacing:0}#copo-roxo p{font-size:15px}}
 </style></head>
 <body id="topo">
 <div class="wrap">
@@ -123,10 +123,10 @@ h1{font-size:clamp(38px,5.1vw,78px);font-weight:750;letter-spacing:-.055em;margi
 <div class="mini-info">
 <div class="between"><span class="eyebrow">Sistemas comerciais</span><span class="counter">02 / 02</span></div>
 <h2 id="copo-title">Copo Roxo</h2>
-<p>Desenvolvi um protótipo de caixa para uma açaíteria. Dá para montar pedidos, calcular o troco e conferir as vendas por forma de pagamento no fechamento.</p>
-<a class="secondary" href="https://crzlx.github.io/copo-roxo/" target="_blank" rel="noopener noreferrer">Testar demonstração <span aria-hidden="true">↗</span></a>
+<p>Criei um sistema de demonstração para uma açaiteria, do pedido no balcão ao fechamento do caixa. Em três turnos simulados, dá para acompanhar o preparo, conferir o estoque e consultar um assistente local sobre as vendas do turno.</p>
+<a class="secondary" href="https://crzlx.github.io/copo-roxo/?turno=pesado" target="_blank" rel="noopener noreferrer">Explorar turno com 120 pedidos <span aria-hidden="true">↗</span></a>
 </div>
-<img src="assets/copo-roxo.png" width="1280" height="913" loading="lazy" alt="Copo Roxo com um pedido de açaí de 500 ml, granola e cálculo de troco">
+<img src="assets/copo-roxo.png" width="1280" height="640" loading="lazy" alt="Painel do Copo Roxo com 120 pedidos simulados, fila de preparo, estoque e faturamento">
 </article>
 <section class="content" id="engenharia"><div class="eyebrow">Engenharia do TechFix</div><h2>O que acontece antes de clicar em “Aplicar”?</h2>
 <div class="split"><div><h3>O problema</h3><p>Uma lista de ajustes diz pouco sobre as consequências de cada escolha. Desativar uma captura de jogo, por exemplo, também impede salvar os últimos momentos de uma partida.</p></div>
@@ -209,5 +209,5 @@ $('slide').onclick=$('enlarge').onclick=()=>zoom(!stage.classList.contains('big'
 viewer.onkeydown=e=>{if(e.key==='ArrowRight')openSlide(pos+1);if(e.key==='ArrowLeft')openSlide(pos-1)}
 q('.print').innerHTML='<section class="sheet cover"><div class="eyebrow">Aplicativos e sites</div><h2 style="font-size:46px">Pedro Cândido</h2><img src="'+items[5][0]+'" alt="">'+q('.contact').outerHTML+'<div class="counter">PORTFÓLIO / PROJETOS</div></section>'+items.map(([src,name,title,body],i)=>'<section class="sheet"><div class="eyebrow">TechFix / '+name+'</div><h2>'+title+'</h2>'+(i===5?'':'<img src="'+src+'" alt="">')+'<p>'+body+'</p><div class="counter">Pedro Cândido • 0'+(i+1)+' / 06</div></section>').join('')
 
-q('.print').insertAdjacentHTML('beforeend','<section class="sheet"><div class="eyebrow">Sistemas comerciais</div><h2>Copo Roxo</h2><img src="assets/copo-roxo.png" alt="Copo Roxo com um pedido de açaí de 500 ml, granola e cálculo de troco"><p>Desenvolvi um protótipo de caixa para uma açaíteria. Dá para montar pedidos, calcular o troco e conferir as vendas por forma de pagamento no fechamento.</p><a href="https://crzlx.github.io/copo-roxo/">Testar demonstração ↗</a><div class="counter">Pedro Cândido • Aplicação web</div></section>')
+q('.print').insertAdjacentHTML('beforeend','<section class="sheet"><div class="eyebrow">Sistemas comerciais</div><h2>Copo Roxo</h2><img src="assets/copo-roxo.png" alt="Painel do Copo Roxo com 120 pedidos simulados, fila de preparo, estoque e faturamento"><p>Criei um sistema de demonstração para uma açaiteria, do pedido no balcão ao fechamento do caixa. Em três turnos simulados, dá para acompanhar o preparo, conferir o estoque e consultar um assistente local sobre as vendas do turno.</p><a href="https://crzlx.github.io/copo-roxo/?turno=pesado">Explorar turno com 120 pedidos ↗</a><div class="counter">Pedro Cândido • Aplicação web</div></section>')
 </script></body></html>
