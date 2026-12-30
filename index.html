@@ -99,39 +99,6 @@ h1{font-size:clamp(38px,5.1vw,78px);font-weight:750;letter-spacing:-.055em;margi
 :is(#copo-roxo,#rabisco,#lembra,#orca-facil) .eyebrow{color:var(--accent)}
 :is(#copo-roxo,#rabisco,#lembra,#orca-facil) .between{gap:10px;flex-wrap:wrap}
 @media(max-width:850px){:is(#copo-roxo,#rabisco,#lembra,#orca-facil){grid-template-columns:1fr;gap:18px;padding:22px 18px;border-radius:20px;margin-top:18px}:is(#copo-roxo,#rabisco,#lembra,#orca-facil) img{max-width:520px;justify-self:center}:is(#copo-roxo,#rabisco,#lembra,#orca-facil) .counter{letter-spacing:0}:is(#copo-roxo,#rabisco,#lembra,#orca-facil) p{font-size:15px}}
-@media screen{
-:root[data-look]{--base:#fff;--card:#fff;--text:#19243b;--secondary:#53607a;--edge:#dce1ec;--tint:color-mix(in srgb,var(--highlight) 10%,var(--card));--deep:color-mix(in srgb,var(--brandColor) 42%,#111321);--shade:color-mix(in srgb,var(--brandColor) 15%,var(--base));--wash:linear-gradient(135deg,var(--shade),var(--base) 72%)}
-:root[data-look=dark]{color-scheme:dark;--base:#090a0e;--card:#191b23;--text:#f5f5fc;--secondary:#bac3d6;--edge:#373b4b;--shade:color-mix(in srgb,var(--brandColor) 30%,#090a0e)}
-:root[data-fade=no]{--wash:var(--base)}
-html[data-look] body{min-height:100vh;background:var(--wash) fixed;color:var(--text)}
-#paletteButton{display:inline-grid;place-items:center;width:39px;height:39px;padding:0!important;border:1px solid var(--edge);border-radius:50%;background:var(--card);color:var(--highlight);flex:none;margin:0}
-#paletteButton:hover{box-shadow:0 0 0 4px var(--tint)}
-#paletteButton svg{display:block;background:none;margin:0;padding:0}
-#look{font:500 15px/1.5 Manrope,'Segoe UI',sans-serif;color:var(--text);background:var(--card);border:1px solid var(--edge);border-radius:23px;box-sizing:border-box;width:min(385px,94vw);max-width:94vw;padding:23px;margin:auto;box-shadow:0 24px 80px #08091642}
-#look::backdrop{background:#080a1688;backdrop-filter:blur(4px)}
-#look .lookHead,#look .modes,#look .tones,#look label{display:flex;align-items:center;justify-content:space-between;gap:6px}
-#look strong{font-size:21px;letter-spacing:-.6px}
-#look p,#look label{font-size:14px;color:var(--secondary);margin:18px 0 9px;font-weight:650}
-#look label{justify-content:start;margin:22px 0;gap:10px;cursor:pointer}
-#look input{appearance:auto;height:19px;width:19px;padding:0;accent-color:var(--brandColor);margin:0}
-#look button{background:var(--card);color:var(--text);padding:10px;border-radius:12px;cursor:pointer;font:700 14px Manrope,Arial,sans-serif;border:1px solid var(--edge);margin:0;min-width:0}
-#look .lookHead:first-child button{border:0;font-size:21px;padding:0 6px}
-#look .modes button{flex:1}
-#look .modes [aria-pressed=true]{background:var(--tint);border-color:var(--highlight);color:var(--highlight)}
-#look button.finish{color:white;background:var(--brandColor);padding-inline:20px}
-#look .tones button{border:0;background:var(--sw);color:white;width:min(39px,10vw);aspect-ratio:1;padding:0;border-radius:50%;font-size:19px}
-#look .tones [aria-pressed=true]{outline:2px solid var(--highlight);outline-offset:3px}
-#look button:hover{filter:brightness(1.12)}
-}
-@media print{#look,#paletteButton{display:none!important}}
-
-@media screen{
-:root[data-look][data-fade]{--ink:var(--text);--accent:var(--highlight);--line:var(--edge);--copy:var(--secondary);--glow:var(--tint);--bg:var(--base)}
-.solid,.solid:hover{background:var(--brandColor);border-color:var(--brandColor);color:white}
-:is(#copo-roxo,#rabisco,#lembra,#orca-facil){background:color-mix(in srgb,var(--card) 65%,transparent)}
-.tools{gap:7px}
-@media(max-width:430px){.tools{gap:4px}header{flex-wrap:wrap;gap:10px}#paletteButton,#theme{height:34px;width:34px;padding:6px}#present{padding:0 7px;font-size:12px}.brand{font-size:14px}}
-}
 </style></head>
 <body id="topo">
 <div class="wrap">
@@ -264,43 +231,4 @@ q('.print').insertAdjacentHTML('beforeend','<section class="sheet"><div class="e
 q('.print').insertAdjacentHTML('beforeend','<section class="sheet"><div class="eyebrow">Produtividade</div><h2>Rabisco</h2><img src="assets/rabisco-midia.png" alt="Nota ilustrada no Rabisco com lista de atividades e uma xícara desenhada à mão"><p>Protótipo de caderno digital que combina texto, desenho livre e adesivos na mesma página. Dá para tirar fotos, anexar áudios e enviar uma cópia da nota para outra pessoa abrir no Rabisco.</p><a href="https://crzlx.github.io/rabisco/">Testar demonstração ↗</a><div class="counter">Pedro Cândido • Protótipo web</div></section>')
 q('.print').insertAdjacentHTML('beforeend','<section class="sheet"><div class="eyebrow">Organização pessoal</div><h2>Lembra</h2><img src="assets/lembra.png" alt="Agenda do Lembra com uma tarefa urgente às 14h e avisos a cada cinco minutos"><p>Agenda pessoal para separar tarefas diárias de eventos. Dá para marcar compromissos urgentes, escolher quando o primeiro aviso toca e repetir o alarme até a hora marcada.</p><a href="https://crzlx.github.io/lembra/">Testar demonstração ↗</a><div class="counter">Pedro Cândido • Protótipo web</div></section>')
 q('.print').insertAdjacentHTML('beforeend','<section class="sheet"><div class="eyebrow">Gestão comercial</div><h2>OrçaFácil</h2><img src="assets/orca-facil.png" alt="Orçamento de assistência técnica com peças, mão de obra e prévia do documento"><p>Protótipo para assistência técnica, comércio e prestação de serviços. O perfil adapta o orçamento ao negócio. Após a aprovação, os mesmos dados geram o pedido ou a ordem de serviço e, com o pagamento registrado, o recibo.</p><a href="https://crzlx.github.io/orca-facil/">Testar demonstração ↗</a><div class="counter">Pedro Cândido • Protótipo web</div></section>')
-</script>
-<script>;(()=>{
-const root=document.documentElement, app='portfolio',home=app==='portfolio',k='appearance.'+app
-const colors=[['Violeta','#7136c1','#ccafff'],['Azul','#215aca','#9bc1ff'],['Esmeralda','#086955','#83ead3'],['Rosa','#ae2867','#ffa3cf'],['Terracota','#a24012','#ffb890'],['Índigo','#4d47c7','#b1b3ff']]
-const defaults={tone:0,mode:home?'dark':'light',fade:true}
-let pref={...defaults}
-try{Object.assign(pref,JSON.parse(localStorage.getItem(k)))}catch{}
-if(home)pref.mode=root.dataset.theme==='light'?'light':'dark'
-const trigger=document.createElement('button')
-trigger.type='button';trigger.id='paletteButton';trigger.title='Personalizar aparência';trigger.ariaLabel=trigger.title
-trigger.innerHTML='<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M12 3a9 9 0 1 0 0 18c4 0 1-4 3-5s6 1 6-5c0-4-4-8-9-8Z"/><g fill="currentColor" stroke="none"><circle cx="7" cy="12" r="1.55"/><circle cx="10" cy="8" r="1.55"/><circle cx="15" cy="8" r="1.55"/></g></svg>'
-document.querySelector('#theme').before(trigger)
-const box=document.createElement('dialog');box.id='look';box.setAttribute('aria-labelledby','lookTitle')
-box.innerHTML='<div class="lookHead"><strong id="lookTitle">Aparência</strong><button aria-label="Fechar" data-close>×</button></div><p>Tema</p><div class="modes"><button data-mode="light">☀　Claro</button><button data-mode="dark">☾　Escuro</button></div><p>Cor de destaque</p><div class="tones"></div><label><input type="checkbox"> Degradê de fundo</label><div class="lookHead"><button data-reset>Restaurar padrão</button><button data-close class="finish">Pronto</button></div>'
-document.body.append(box)
-const fade=box.querySelector('input')
-colors.forEach(([name,c],i)=>{let b=document.createElement('button');b.title=name;b.ariaLabel=name;b.style.setProperty('--sw',c);b.dataset.index=i;b.onclick=()=>{pref.tone=i;apply()};box.querySelector('.tones').append(b)})
-function apply(){
- const [,base,soft]=colors[pref.tone]||colors[0]
- const dark=pref.mode==='dark'
- root.dataset.look=pref.mode;root.dataset.fade=pref.fade?'yes':'no'
- root.style.setProperty('--brandColor',base);root.style.setProperty('--highlight',dark?soft:base)
- box.querySelectorAll('[data-index]').forEach(b=>{let on=+b.dataset.index===pref.tone;b.setAttribute('aria-pressed',on);b.textContent=on?'✓':''})
- box.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===pref.mode))
- fade.checked=pref.fade
- try{localStorage.setItem(k,JSON.stringify(pref))}catch{}
-}
-function change(mode){
- if(home&&mode!==pref.mode){document.getElementById('theme').click();return}
- pref.mode=mode;apply()
-}
-if(home)document.getElementById('theme').addEventListener('click',()=>{pref.mode=root.dataset.theme;apply()})
-box.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>change(b.dataset.mode))
-fade.onchange=()=>{pref.fade=fade.checked;apply()}
-box.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>box.close())
-box.querySelector('[data-reset]').onclick=()=>{pref.tone=defaults.tone;pref.fade=true;change(defaults.mode)}
-trigger.onclick=()=>box.showModal()
-apply()
-})()
 </script></body></html>
