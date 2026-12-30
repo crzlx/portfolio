@@ -132,10 +132,10 @@ h1{font-size:clamp(38px,5.1vw,78px);font-weight:750;letter-spacing:-.055em;margi
 <div class="mini-info">
 <div class="between"><span class="eyebrow">Produtividade</span><span class="counter">03 / 03</span></div>
 <h2 id="rabisco-title">Rabisco</h2>
-<p>Recriei meu protótipo de caderno digital para combinar texto, desenho livre e adesivos na mesma página. Cada nota guarda sua própria fonte e cor de papel no navegador.</p>
+<p>Recriei meu protótipo de caderno digital para combinar texto, desenho livre e adesivos na mesma página. Dá para tirar fotos, anexar áudios e enviar uma cópia da nota para outra pessoa abrir no Rabisco.</p>
 <a class="secondary" href="https://crzlx.github.io/rabisco/" target="_blank" rel="noopener noreferrer">Testar demonstração <span aria-hidden="true">↗</span></a>
 </div>
-<img src="assets/rabisco.png" width="1280" height="840" loading="lazy" alt="Nota ilustrada no Rabisco com lista de atividades e uma xícara desenhada à mão">
+<img src="assets/rabisco-midia.png" width="1280" height="900" loading="lazy" alt="Nota ilustrada no Rabisco com lista de atividades e uma xícara desenhada à mão">
 </article>
 <section class="content" id="engenharia"><div class="eyebrow">Engenharia</div><h2>Como penso cada projeto</h2>
 <div class="split"><div><h3>Antes de aplicar uma mudança</h3><p>No TechFix, usei Python e Qt para mostrar quais ajustes combinam com o hardware do computador. Incluí uma etapa de revisão e simulei falhas para testar a restauração dos valores anteriores.</p></div>
@@ -219,5 +219,5 @@ viewer.onkeydown=e=>{if(e.key==='ArrowRight')openSlide(pos+1);if(e.key==='ArrowL
 q('.print').innerHTML='<section class="sheet cover"><div class="eyebrow">Aplicativos e sites</div><h2 style="font-size:46px">Pedro Cândido</h2><img src="'+items[5][0]+'" alt="">'+q('.contact').outerHTML+'<div class="counter">PORTFÓLIO / PROJETOS</div></section>'+items.map(([src,name,title,body],i)=>'<section class="sheet"><div class="eyebrow">TechFix / '+name+'</div><h2>'+title+'</h2>'+(i===5?'':'<img src="'+src+'" alt="">')+'<p>'+body+'</p><div class="counter">Pedro Cândido • 0'+(i+1)+' / 06</div></section>').join('')
 
 q('.print').insertAdjacentHTML('beforeend','<section class="sheet"><div class="eyebrow">Sistemas comerciais</div><h2>Copo Roxo</h2><img src="assets/copo-roxo-painel.png" alt="Painel do Copo Roxo com 120 pedidos simulados, fila de preparo, estoque e faturamento"><p>Criei um sistema de demonstração para uma açaiteria, do pedido no balcão ao fechamento do caixa. Em três turnos simulados, dá para acompanhar o preparo, conferir o estoque e consultar um assistente local sobre as vendas do turno.</p><a href="https://crzlx.github.io/copo-roxo/">Testar demonstração ↗</a><div class="counter">Pedro Cândido • Aplicação web</div></section>')
-q('.print').insertAdjacentHTML('beforeend','<section class="sheet"><div class="eyebrow">Produtividade</div><h2>Rabisco</h2><img src="assets/rabisco.png" alt="Nota ilustrada no Rabisco com lista de atividades e uma xícara desenhada à mão"><p>Recriei meu protótipo de caderno digital para combinar texto, desenho livre e adesivos na mesma página. Cada nota guarda sua própria fonte e cor de papel no navegador.</p><a href="https://crzlx.github.io/rabisco/">Testar demonstração ↗</a><div class="counter">Pedro Cândido • Protótipo web</div></section>')
+q('.print').insertAdjacentHTML('beforeend','<section class="sheet"><div class="eyebrow">Produtividade</div><h2>Rabisco</h2><img src="assets/rabisco-midia.png" alt="Nota ilustrada no Rabisco com lista de atividades e uma xícara desenhada à mão"><p>Recriei meu protótipo de caderno digital para combinar texto, desenho livre e adesivos na mesma página. Dá para tirar fotos, anexar áudios e enviar uma cópia da nota para outra pessoa abrir no Rabisco.</p><a href="https://crzlx.github.io/rabisco/">Testar demonstração ↗</a><div class="counter">Pedro Cândido • Protótipo web</div></section>')
 </script></body></html>
