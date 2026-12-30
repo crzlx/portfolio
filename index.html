@@ -27,7 +27,7 @@ h1{font-size:clamp(116px,12.8vw,214px);margin:18px 0 22px;font-weight:800;letter
 .intro .row{gap:25px;margin-top:36px}.arrow{font-size:21px;line-height:1}.secondary{font-size:14px;font-weight:750;display:inline-flex;gap:9px;align-items:center}.secondary:hover{color:var(--accent)}
 .art{position:relative;aspect-ratio:1.22;isolation:isolate}
 canvas{position:absolute;width:100%;height:100%;inset:0;touch-action:pan-y;cursor:default}
- .art::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(var(--dot) .85px,transparent 1px) center/20px 20px;mask-image:radial-gradient(ellipse closest-side,#000 35%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse closest-side,#000 35%,transparent 100%)}
+ .art::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(var(--dot) .65px,transparent 1px) center/20px 20px;mask-image:radial-gradient(ellipse closest-side,#000 35%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse closest-side,#000 35%,transparent 100%)}
 .artline{position:absolute;bottom:0;left:0;display:flex;align-items:center;gap:10px;font:11px monospace;letter-spacing:1px;background:transparent;padding:5px 10px 3px 0}
 .artline button{border:1px solid #aaa99e;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:16px}
 
@@ -110,7 +110,7 @@ h1{font-size:clamp(38px,5.1vw,78px);font-weight:750;letter-spacing:-.055em;margi
 <div class="intro"><div class="eyebrow">Portfólio de programação</div><h1>Pedro Cândido</h1>
 <p>Desenvolvo aplicativos e sites que simplificam tarefas técnicas.</p>
 <div class="row"><a class="pill solid" href="#projeto">Ver projetos <span class="arrow">↓</span></a><a class="secondary" href="#sobre">Sobre mim <span>↗</span></a></div></div>
-<div class="art"><canvas id="knot" aria-hidden="true"></canvas><div class="artline"><button id="spin" aria-label="Pausar animação">Ⅱ</button> FIG. 01 / CANVAS</div></div>
+<div class="art"><canvas id="knot" aria-hidden="true"></canvas><div class="artline"><button id="spin" aria-label="Pausar animação">Ⅱ</button> FIG. 01 / ONDAS</div></div>
 </section>
 <section id="projeto"><div class="between titlebar"><h2 class="eyebrow">Projeto em destaque</h2><span class="counter">01 / 05</span></div>
 <div class="case"><article><h2>TechFix</h2><p>Um aplicativo para entender o desempenho do computador, revisar ajustes do Windows e decidir o que mudar.</p>
@@ -173,31 +173,61 @@ theme.onclick=()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light
 const canvas=$('knot'),ctx=canvas.getContext('2d')
 let running=!matchMedia('(prefers-reduced-motion: reduce)').matches,phase=0,visible=true
 function draw(){
- const w=canvas.width,h=canvas.height,s=Math.min(w/7.5,h/7.88)
- ctx.clearRect(0,0,w,h);ctx.setTransform(s,0,0,s,w/2,h*.49)
- const angle=-.32+.15*Math.sin(phase),a=Math.cos(angle),b=Math.sin(angle),tilt=.45*Math.cos(phase)
- function at(t){
- const x=Math.sin(t)+2*Math.sin(2*t),y=Math.cos(t)-2*Math.cos(2*t)+.46,z=-1.55*Math.sin(3*t)
- const u=x*Math.cos(tilt)+z*Math.sin(tilt)
- return [a*u-b*y,b*u+a*y,z*Math.cos(tilt)-x*Math.sin(tilt)]}
- const points=Array.from({length:300},(_,i)=>{const t=i*Math.PI/150;return [...at(t),...at(t+.001)]})
- points.sort((a,b)=>a[2]-b[2])
- for(const [x,y,z,u,v,l] of points){
- const dx=u-x,dy=v-y,dz=l-z,r=.76+.035*z
- const g=ctx.createLinearGradient(x-r*.4,y-r*.89,x+r*.4,y+r*.89)
- ;['#eddbff','#c29bff','#975dff','#7b36e8','#401097','#200a49'].forEach((c,i)=>g.addColorStop(i/5,c))
- ctx.beginPath();ctx.ellipse(x,y,r*(.14+.86*Math.abs(dz)/Math.hypot(dx,dy,dz)),r,Math.atan2(dy,dx),0,2*Math.PI)
- ctx.fillStyle=g;ctx.fill();ctx.lineWidth=.012;ctx.strokeStyle='rgba(39,5,85,.56)';ctx.stroke()
+ const light=document.documentElement.dataset.theme==='light',t=phase,s=Math.sin,c=Math.cos
+ ctx.clearRect(0,0,1150,950)
+ ctx.save()
+ ctx.translate(575,475);ctx.rotate(-.19+.04*s(t*.6));ctx.translate(-575,-475)
+ ctx.globalCompositeOperation=light?'source-over':'lighter'
+ function halo(x,y,r,color){
+ const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r)
  }
- ctx.resetTransform()
+ halo(500+70*c(t),460,419,light?'#a958ff28':'#6111db3d')
+ halo(780,390+85*s(t),305,light?'#6244ed19':'#401efb26')
+ const colors=light?['#4829ec','#8134e3','#b12dc5','#7421d5','#3632e8','#883fe4']:['#3824ed','#7e35ff','#e47afa','#813cfe','#5263ff','#a050fb']
+ const g=ctx.createLinearGradient(10,0,1140,0)
+ ;[0,.2,.38,.57,.79,1].forEach((pos,i)=>g.addColorStop(pos,colors[i]+(i===0||i===5?'00':'ff')))
+ function wave(u,k,j){
+ let x=u*1150,a=6.28318*u,fall=s(a*.5)
+ let y=j===0?440+195*s(a*1.18+t*.62+k*2.2)+100*c(a*1.84-t*.77+k)+k*230:
+ j===1?470+175*c(a*1.22-t*.64+k*2.7)+80*s(a*2.0+t*.71)+k*160:
+ 470+145*s(a*1.45+t*.85+k*1.9)+k*330
+ return [x,475+(y-475)*(.54+.46*fall)]
+ }
+ for(let j of [2,1,0]){
+ const count=j===2?32:64
+ ctx.strokeStyle=g
+ for(let i=0;i<count;i++){
+ let k=i/(count-1)-.5
+ ctx.beginPath()
+ for(let b=0;b<=144;b++){const [x,y]=wave(b/144,k,j);ctx.lineTo(x,y)}
+ ctx.lineWidth=j===2?1.4:2.2
+ ctx.globalAlpha=(j===2?.24:j===1?.42:.68)*(.78+.22*c(k*6.28))
+ ctx.stroke()
+ if(i===0||i===count-1){ctx.lineWidth=9;ctx.globalAlpha=.065;ctx.stroke()}
+ }
+ }
+ for(let i=0;i<118;i++){
+ const u=(i*.618034+t*.022)%1
+ const [x,y]=wave(u,s(i*18.75)*.69,i%3)
+ ctx.globalAlpha=s(u*Math.PI)**2*(.5+.4*s(i*13+t*1.7))
+ ctx.fillStyle=light?'#6c38d6':'#edd9ff'
+ ctx.beginPath();ctx.arc(x,y+50*s(i*47+t),i%11===0?3.2:1.65,0,Math.PI*2);ctx.fill()
+ }
+ ctx.restore()
+ ctx.globalCompositeOperation='destination-in'
+ const mask=ctx.createLinearGradient(0,0,1150,0)
+ for(let pos of [0,.08,.92,1])mask.addColorStop(pos,pos===0||pos===1?'transparent':'black')
+ ctx.fillStyle=mask;ctx.fillRect(0,0,1150,950)
+ ctx.globalCompositeOperation='source-over'
 }
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})
 function size(){canvas.width=1150;canvas.height=950;draw()}
 size()
 function label(){$('spin').textContent=running?'Ⅱ':'▶';$('spin').ariaLabel=running?'Pausar animação':'Animar ilustração'}
 label();$('spin').onclick=()=>{running=!running;label()}
 new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(canvas)
 let last=0
-function tick(t){if(running&&visible&&!$('viewer').open&&t-last>40){phase+=.025;draw();last=t}requestAnimationFrame(tick)}
+function tick(t){if(running&&visible&&!$('viewer').open&&t-last>30){phase+=Math.min(50,t-last)*.00046;draw();last=t}requestAnimationFrame(tick)}
 requestAnimationFrame(tick)
 const items=[
 ['assets/market-home.png','Visão geral','Por onde começar?','Criei o TechFix para reunir diagnóstico e ajustes do computador. A tela inicial identifica os componentes e oferece pontos de partida conforme a tarefa.'],
