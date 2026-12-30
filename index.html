@@ -124,9 +124,9 @@ h1{font-size:clamp(38px,5.1vw,78px);font-weight:750;letter-spacing:-.055em;margi
 <div class="between"><span class="eyebrow">Sistemas comerciais</span><span class="counter">02 / 02</span></div>
 <h2 id="copo-title">Copo Roxo</h2>
 <p>Criei um sistema de demonstração para uma açaiteria, do pedido no balcão ao fechamento do caixa. Em três turnos simulados, dá para acompanhar o preparo, conferir o estoque e consultar um assistente local sobre as vendas do turno.</p>
-<a class="secondary" href="https://crzlx.github.io/copo-roxo/?turno=pesado" target="_blank" rel="noopener noreferrer">Explorar turno com 120 pedidos <span aria-hidden="true">↗</span></a>
+<a class="secondary" href="https://crzlx.github.io/copo-roxo/" target="_blank" rel="noopener noreferrer">Testar demonstração <span aria-hidden="true">↗</span></a>
 </div>
-<img src="assets/copo-roxo.png" width="1280" height="640" loading="lazy" alt="Painel do Copo Roxo com 120 pedidos simulados, fila de preparo, estoque e faturamento">
+<img src="assets/copo-roxo-painel.png" width="1280" height="640" loading="lazy" alt="Painel do Copo Roxo com 120 pedidos simulados, fila de preparo, estoque e faturamento">
 </article>
 <section class="content" id="engenharia"><div class="eyebrow">Engenharia do TechFix</div><h2>O que acontece antes de clicar em “Aplicar”?</h2>
 <div class="split"><div><h3>O problema</h3><p>Uma lista de ajustes diz pouco sobre as consequências de cada escolha. Desativar uma captura de jogo, por exemplo, também impede salvar os últimos momentos de uma partida.</p></div>
@@ -209,5 +209,5 @@ $('slide').onclick=$('enlarge').onclick=()=>zoom(!stage.classList.contains('big'
 viewer.onkeydown=e=>{if(e.key==='ArrowRight')openSlide(pos+1);if(e.key==='ArrowLeft')openSlide(pos-1)}
 q('.print').innerHTML='<section class="sheet cover"><div class="eyebrow">Aplicativos e sites</div><h2 style="font-size:46px">Pedro Cândido</h2><img src="'+items[5][0]+'" alt="">'+q('.contact').outerHTML+'<div class="counter">PORTFÓLIO / PROJETOS</div></section>'+items.map(([src,name,title,body],i)=>'<section class="sheet"><div class="eyebrow">TechFix / '+name+'</div><h2>'+title+'</h2>'+(i===5?'':'<img src="'+src+'" alt="">')+'<p>'+body+'</p><div class="counter">Pedro Cândido • 0'+(i+1)+' / 06</div></section>').join('')
 
-q('.print').insertAdjacentHTML('beforeend','<section class="sheet"><div class="eyebrow">Sistemas comerciais</div><h2>Copo Roxo</h2><img src="assets/copo-roxo.png" alt="Painel do Copo Roxo com 120 pedidos simulados, fila de preparo, estoque e faturamento"><p>Criei um sistema de demonstração para uma açaiteria, do pedido no balcão ao fechamento do caixa. Em três turnos simulados, dá para acompanhar o preparo, conferir o estoque e consultar um assistente local sobre as vendas do turno.</p><a href="https://crzlx.github.io/copo-roxo/?turno=pesado">Explorar turno com 120 pedidos ↗</a><div class="counter">Pedro Cândido • Aplicação web</div></section>')
+q('.print').insertAdjacentHTML('beforeend','<section class="sheet"><div class="eyebrow">Sistemas comerciais</div><h2>Copo Roxo</h2><img src="assets/copo-roxo-painel.png" alt="Painel do Copo Roxo com 120 pedidos simulados, fila de preparo, estoque e faturamento"><p>Criei um sistema de demonstração para uma açaiteria, do pedido no balcão ao fechamento do caixa. Em três turnos simulados, dá para acompanhar o preparo, conferir o estoque e consultar um assistente local sobre as vendas do turno.</p><a href="https://crzlx.github.io/copo-roxo/">Testar demonstração ↗</a><div class="counter">Pedro Cândido • Aplicação web</div></section>')
 </script></body></html>
