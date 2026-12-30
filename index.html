@@ -103,7 +103,7 @@ h1{font-size:clamp(38px,5.1vw,78px);font-weight:750;letter-spacing:-.055em;margi
 <body id="topo">
 <div class="wrap">
 <header><a class="brand" href="#topo" aria-label="Pedro Cândido, início">Pedro Cândido</a>
-<nav><a href="#projeto">Projetos</a><a href="#engenharia">Engenharia</a><a href="#sobre">Sobre</a></nav>
+<nav><a href="#projeto">Projetos</a><a href="#sobre">Sobre</a></nav>
 <div class="tools"><button id="theme" type="button" aria-label="Ativar tema claro"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path class="moon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><span>Tema claro</span></button><button class="pill solid" id="present"><i class="play"></i> Apresentar</button></div></header>
 <main>
 <section class="hero">
@@ -132,20 +132,11 @@ h1{font-size:clamp(38px,5.1vw,78px);font-weight:750;letter-spacing:-.055em;margi
 <div class="mini-info">
 <div class="between"><span class="eyebrow">Produtividade</span><span class="counter">03 / 03</span></div>
 <h2 id="rabisco-title">Rabisco</h2>
-<p>Recriei meu protótipo de caderno digital para combinar texto, desenho livre e adesivos na mesma página. Dá para tirar fotos, anexar áudios e enviar uma cópia da nota para outra pessoa abrir no Rabisco.</p>
+<p>Protótipo de caderno digital que combina texto, desenho livre e adesivos na mesma página. Dá para tirar fotos, anexar áudios e enviar uma cópia da nota para outra pessoa abrir no Rabisco.</p>
 <a class="secondary" href="https://crzlx.github.io/rabisco/" target="_blank" rel="noopener noreferrer">Testar demonstração <span aria-hidden="true">↗</span></a>
 </div>
 <img src="assets/rabisco-midia.png" width="1280" height="900" loading="lazy" alt="Nota ilustrada no Rabisco com lista de atividades e uma xícara desenhada à mão">
 </article>
-<section class="content" id="engenharia"><div class="eyebrow">Engenharia</div><h2>Como penso cada projeto</h2>
-<div class="split"><div><h3>Antes de aplicar uma mudança</h3><p>No TechFix, usei Python e Qt para mostrar quais ajustes combinam com o hardware do computador. Incluí uma etapa de revisão e simulei falhas para testar a restauração dos valores anteriores.</p></div>
-<div><h3>Durante o uso</h3><p>No Copo Roxo, simulei turnos de 10, 40 e 120 pedidos para testar a fila de preparo. No Rabisco, separei a escrita do desenho para que um traço de caneta não mova o cursor do texto.</p></div></div>
-<div class="folds">
-<details open><summary><span class="counter">01</span>Identificar o hardware correto</summary><p>Um adaptador virtual aparecia no lugar da placa de vídeo física. Passei a cruzar os dados do Windows com a identificação do adaptador ativo. A coleta roda em segundo plano e a interface sinaliza quando um sensor não fornece leitura.</p></details>
-<details><summary><span class="counter">02</span>Revisar e restaurar</summary><p>Separei as sugestões do catálogo manual. Antes de uma mudança, o aplicativo verifica conflitos e guarda os valores anteriores. Na restauração, preserva alterações externas. Testei esse fluxo por simulação, incluindo falhas parciais.</p></details>
-<details><summary><span class="counter">03</span>Comparar jogos com o PC</summary><p>Organizei nove fichas de jogos em cinco faixas de hardware. O usuário pode consultar qualquer faixa. Separei os requisitos publicados, as projeções do modelo FPS Forecast e os valores que a pessoa mede no próprio jogo.</p></details>
-<details><summary><span class="counter">04</span>Automatizar a manutenção no Linux</summary><p>Criei uma edição pessoal para Lubuntu com Python e Tkinter. Empacotei o aplicativo em .deb e integrei o APT, o Snap e a autorização do sistema. A prévia é conferida novamente antes da atualização. Validei o pacote e simulei as operações. A instalação em um notebook com Lubuntu ainda precisa de validação nativa.</p></details>
-</div></section>
 <section class="about" id="sobre"><div><div class="eyebrow">Sobre mim</div><h2>Pedro Cândido</h2></div><div><p>Gosto de acompanhar uma ideia desde a primeira tela até o instalador. No TechFix, isso significou desenhar interações, lidar com diferentes configurações de hardware e testar o que acontece quando uma operação falha.</p><div class="contact"><a href="https://github.com/crzlx">GitHub / crzlx ↗</a><a href="mailto:pedroscandido289@gmail.com">pedroscandido289@gmail.com ↗</a></div></div></section>
 </main><footer class="between"><span>Pedro Cândido / Portfólio</span><a href="#topo">Voltar ao topo ↑</a></footer></div>
 <dialog aria-label="Apresentação do TechFix" id="viewer"><div class="viewer"><div class="between"><strong>Pedro Cândido / TechFix</strong><button id="close" class="pill">Fechar ×</button></div><div class="stage"><article aria-live="polite"><div class="eyebrow" id="kind"></div><h2 id="heading"></h2><p id="story"></p></article><img id="slide" alt=""></div>
@@ -196,7 +187,7 @@ const items=[
 ['assets/market-detail0.png','Monitoramento','Dados ao vivo','Leio métricas em segundo plano. Um clique no componente abre sua ficha técnica. Quando o sistema não fornece uma leitura, a interface mostra um traço em vez de inventar um valor.'],
 ['assets/new-Gamer1.png','Jogos','O jogo roda?','Coloquei os requisitos mínimos e recomendados ao lado dos dados do PC. Cada uma das nove entradas permite consultar sugestões para cinco faixas de hardware.'],
 ['assets/new-Completa2.png','Previsões','Estimativa ou medição?','Identifiquei as projeções do FPS Forecast e as condições de cada cenário. Para conferir o resultado no próprio PC, a pessoa pode registrar as taxas de quadros observadas durante a partida.'],
-[canvas.toDataURL(),'Linux','Do clique ao pacote',q('details:last-child p').textContent]]
+[canvas.toDataURL(),'Linux','Do clique ao pacote',"Criei uma edição pessoal para Lubuntu com Python e Tkinter. Empacotei o aplicativo em .deb e integrei o APT, o Snap e a autorização do sistema. A prévia é conferida novamente antes da atualização. Validei o pacote e simulei as operações. A instalação em um notebook com Lubuntu ainda precisa de validação nativa."]]
 const dots=items.slice(0,5).map(([src,name],i)=>{const b=document.createElement('button');b.ariaLabel='Ver '+name;b.onclick=()=>show(i);q('.gallery').append(b);return b})
 let idx=0,pos=0
 function show(i){idx=(i+5)%5;const [src,name,title]=items[idx];$('image').src=src;$('image').alt='TechFix • '+name+' — '+title;$('ix').textContent='0'+(idx+1)+' / 05  ';$('caption').textContent=name;dots.forEach((b,j)=>b.setAttribute('aria-pressed',j===idx))}
@@ -219,5 +210,5 @@ viewer.onkeydown=e=>{if(e.key==='ArrowRight')openSlide(pos+1);if(e.key==='ArrowL
 q('.print').innerHTML='<section class="sheet cover"><div class="eyebrow">Aplicativos e sites</div><h2 style="font-size:46px">Pedro Cândido</h2><img src="'+items[5][0]+'" alt="">'+q('.contact').outerHTML+'<div class="counter">PORTFÓLIO / PROJETOS</div></section>'+items.map(([src,name,title,body],i)=>'<section class="sheet"><div class="eyebrow">TechFix / '+name+'</div><h2>'+title+'</h2>'+(i===5?'':'<img src="'+src+'" alt="">')+'<p>'+body+'</p><div class="counter">Pedro Cândido • 0'+(i+1)+' / 06</div></section>').join('')
 
 q('.print').insertAdjacentHTML('beforeend','<section class="sheet"><div class="eyebrow">Sistemas comerciais</div><h2>Copo Roxo</h2><img src="assets/copo-roxo-painel.png" alt="Painel do Copo Roxo com 120 pedidos simulados, fila de preparo, estoque e faturamento"><p>Criei um sistema de demonstração para uma açaiteria, do pedido no balcão ao fechamento do caixa. Em três turnos simulados, dá para acompanhar o preparo, conferir o estoque e consultar um assistente local sobre as vendas do turno.</p><a href="https://crzlx.github.io/copo-roxo/">Testar demonstração ↗</a><div class="counter">Pedro Cândido • Aplicação web</div></section>')
-q('.print').insertAdjacentHTML('beforeend','<section class="sheet"><div class="eyebrow">Produtividade</div><h2>Rabisco</h2><img src="assets/rabisco-midia.png" alt="Nota ilustrada no Rabisco com lista de atividades e uma xícara desenhada à mão"><p>Recriei meu protótipo de caderno digital para combinar texto, desenho livre e adesivos na mesma página. Dá para tirar fotos, anexar áudios e enviar uma cópia da nota para outra pessoa abrir no Rabisco.</p><a href="https://crzlx.github.io/rabisco/">Testar demonstração ↗</a><div class="counter">Pedro Cândido • Protótipo web</div></section>')
+q('.print').insertAdjacentHTML('beforeend','<section class="sheet"><div class="eyebrow">Produtividade</div><h2>Rabisco</h2><img src="assets/rabisco-midia.png" alt="Nota ilustrada no Rabisco com lista de atividades e uma xícara desenhada à mão"><p>Protótipo de caderno digital que combina texto, desenho livre e adesivos na mesma página. Dá para tirar fotos, anexar áudios e enviar uma cópia da nota para outra pessoa abrir no Rabisco.</p><a href="https://crzlx.github.io/rabisco/">Testar demonstração ↗</a><div class="counter">Pedro Cândido • Protótipo web</div></section>')
 </script></body></html>
