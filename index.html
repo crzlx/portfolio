@@ -210,7 +210,100 @@ body.custom,body.custom *{cursor:none!important}
 }
 
 </style></head>
-<body id="topo">
+<body id="topo"><style>
+#boot{display:none}
+@media screen and (prefers-reduced-motion:no-preference){
+html.booting{overflow:hidden}
+.booting .wrap{visibility:hidden}
+.booting .wrap *{animation-play-state:paused!important}
+.booting #boot{display:grid;position:fixed;inset:0;z-index:1000;align-items:center;justify-items:center;background:radial-gradient(ellipse at 60% 35%,var(--glow),transparent 70%),var(--bg);color:var(--ink);font-family:var(--mono);padding:5vw}
+#boot>div{width:min(760px,90vw)}
+#boot .terminalbar{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px;color:var(--accent);font-size:clamp(12px,1.5vw,16px)}
+#skipBoot{font:500 13px var(--mono);color:var(--copy);padding:9px 12px;border:1px solid var(--line);border-radius:4px}
+#skipBoot:hover{color:var(--signal);border-color:currentColor}
+#boot pre{margin:0;font:500 clamp(11px,2.45vw,21px)/1.62 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;height:min(20em,65svh);overflow:hidden;letter-spacing:-.035em}
+#boot code{font:inherit}
+#boot code:after{content:'';display:inline-block;width:.55em;height:1.04em;vertical-align:-.12em;background:var(--signal)}
+#boot .tag{color:var(--accent)}#boot .val{color:var(--signal)}#boot .note{color:var(--copy);opacity:.83}
+.booting #boot.ready{animation:compile .38s cubic-bezier(.66,0,.4,1) forwards}
+@keyframes compile{0%{opacity:1}28%{transform:translateX(2px);text-shadow:-2px 0 #07e7cb,2px 0 #9d58ff}100%{opacity:0;transform:translateY(-14px)}}
+}
+</style>
+<div id="boot" role="dialog" aria-label="Abertura do portfólio" aria-modal="true"><div>
+<div class="terminalbar"><span>&gt;_ pedro / index.html</span><button id="skipBoot">Pular ↵</button></div>
+<pre aria-hidden="true"><code></code></pre>
+</div></div>
+<script>
+;(()=>{
+ const html=document.documentElement,boot=document.getElementById('boot'),skip=document.getElementById('skipBoot')
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ if(location.hash||reduced.matches||matchMedia('print').matches){boot.remove();return}
+ let raf,finished=false,timer
+ function finish(){
+  if(finished)return
+  finished=true
+  cancelAnimationFrame(raf);clearTimeout(timer)
+  html.classList.remove('booting')
+  boot.remove()
+  document.removeEventListener('keydown',onKey)
+  window.removeEventListener('pagehide',finish)
+  window.removeEventListener('hashchange',finish)
+  reduced.removeEventListener('change',finish)
+ }
+ function onKey(e){if(['Escape','Enter',' '].includes(e.key)){e.preventDefault();finish()}}
+ skip.onclick=finish
+ document.addEventListener('keydown',onKey)
+ window.addEventListener('pagehide',finish)
+ window.addEventListener('hashchange',finish)
+ reduced.addEventListener('change',finish)
+ timer=setTimeout(finish,4800)
+ html.classList.add('booting')
+ const code=boot.querySelector('code')
+ const source=[
+ '<!-- Pedro Cândido · portfólio -->',
+ '<main>',
+ '  <section class="hero">',
+ '    <h1>Da bancada<br>',
+ '      <em>ao código</em>',
+ '    </h1>',
+ '    <canvas id="ascii"></canvas>',
+ '  </section>',
+ '  <section id="projeto">',
+ '    <!-- TechFix + projetos -->',
+ '  </section>',
+ '</main>'
+ ].join('\n')
+ let end=0
+ const parts=source.match(/<!--.*?-->|"[^"]*"|<[/]?[a-z0-9]+|>|[^"<>]+/gi).map(token=>{
+  const node=document.createElement('span')
+  node.className=token.startsWith('<!--')?'note':token.startsWith('"')?'val':/^[<>]/.test(token)?'tag':''
+  const start=end
+  end+=token.length
+  return {node,token,start,end}
+ })
+ const start=performance.now()
+ let index=0
+ function type(now){
+  if(finished)return
+  const elapsed=now-start,amount=Math.max(0,Math.floor((elapsed-90)*source.length/2900))
+  while(index<parts.length){
+   const part=parts[index]
+   if(!part.node.isConnected)code.append(part.node)
+   part.node.textContent=part.token.slice(0,Math.max(0,amount-part.start))
+   if(amount<part.end)break
+   index++
+  }
+  code.parentNode.scrollTop=code.parentNode.scrollHeight
+  if(elapsed>=3280){
+   boot.classList.add('ready')
+   boot.addEventListener('animationend',finish,{once:true})
+   clearTimeout(timer);timer=setTimeout(finish,440)
+  }else raf=requestAnimationFrame(type)
+ }
+ raf=requestAnimationFrame(type)
+})()
+</script>
+
 <div class="wrap">
 <header><a class="brand" href="#topo" aria-label="Pedro Cândido, início"><span aria-hidden="true">&gt;_</span> Pedro Cândido</a>
 <nav><a href="#numeros">Em números</a><a href="#projeto">Projetos</a><a href="#historias">Inspirações</a><a href="#sobre">Sobre</a></nav>
@@ -444,7 +537,7 @@ function resetPointer(){document.body.classList.remove('custom');pointer.style.v
 resetPointer()
 const fine=matchMedia('(pointer:fine)')
 addEventListener('pointermove',e=>{
- if(e.pointerType!=='mouse'||!fine.matches||reduce.matches||$('viewer').open)return resetPointer()
+ if(root.classList.contains('booting')||e.pointerType!=='mouse'||!fine.matches||reduce.matches||$('viewer').open)return resetPointer()
  if(pointer.style.visibility!=='visible'){pointer.style.visibility='visible';document.body.classList.add('custom')}
  pointer.style.transform='translate3d('+e.clientX+'px,'+e.clientY+'px,0)'
  const t=e.target,mode=t.closest('.demoImage,.shot')?'demo':t.closest('a,button,summary')?'link':'idle'
