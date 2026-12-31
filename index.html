@@ -367,13 +367,13 @@ html.booting{overflow:hidden}
 </section>
 <section id="numeros"><div class="kicker">01 &nbsp; / &nbsp; Em números</div>
 <h2>Resumo<span aria-hidden="true">()</span></h2>
-<div class="stats"><a href="#projeto"><strong>5</strong>projetos para explorar ↘</a><div><strong>4</strong>edições do TechFix</div><button id="showAdjust"><strong>164</strong>ajustes na edição Completa ↗</button></div>
+<div class="stats"><a href="#projeto"><strong>5</strong>projetos para explorar ↘</a><div><strong>4</strong>edições do TechFix</div><button id="showAdjust"><strong>188</strong>ajustes na edição Premium ↗</button></div>
 </section>
 <section id="projeto"><div class="between titlebar"><h2 class="eyebrow">02 &nbsp; / &nbsp; Projetos selecionados</h2><span class="counter">01 / 05</span></div>
 <div class="case"><article><h2>TechFix</h2><p>Um aplicativo para entender o desempenho do computador, revisar ajustes do Windows e decidir o que mudar.</p>
 <div class="tags"><span>Python</span><span>PySide6</span><span>Windows</span><span>Linux</span></div>
 <a class="pill" style="width:fit-content" href="https://crzlx.github.io/techfix/" target="_blank" rel="noopener noreferrer">Conhecer o TechFix <span class="arrow" aria-hidden="true">↗</span></a></article>
-<figure aria-label="Galeria TechFix"><button class="shot" id="openImage" aria-label="Ampliar captura"><img id="image" alt="Visão geral do TechFix" src="assets/market-home.png"><span class="zoom">⤢</span></button>
+<figure aria-label="Galeria TechFix"><button class="shot" id="openImage" aria-label="Ampliar captura"><img id="image" alt="Visão geral do TechFix" src="assets/inicio-13.png"><span class="zoom">⤢</span></button>
 <figcaption class="between"><span aria-live="polite"><span id="ix" class="index"></span><span id="caption"></span></span><span class="controls"><button class="round" id="prev" aria-label="Imagem anterior">←</button><button class="round" id="next" aria-label="Próxima imagem">→</button></span></figcaption><div class="gallery"></div></figure></div></section>
 
 <article id="copo-roxo" aria-labelledby="copo-title">
@@ -439,12 +439,12 @@ function labelTheme(){
 labelTheme()
 theme.onclick=()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';labelTheme();try{localStorage.setItem('pedro-theme',root.dataset.theme)}catch{}}
 const items=[
-['assets/market-home.png','Visão geral','Por onde começar?','Criei o TechFix para reunir diagnóstico e ajustes do computador. A tela inicial identifica os componentes e oferece pontos de partida conforme a tarefa.'],
-['assets/new-Completalibrary.png','Ajustes','Escolhas informadas','Organizei 164 ajustes da edição Completa por risco. Separei sugestões e seleção manual. Simulei mudanças, falhas parciais e restauração para testar a recuperação.'],
-['assets/market-detail0.png','Monitoramento','Dados ao vivo','Leio métricas em segundo plano. Um clique no componente abre sua ficha técnica. Quando o sistema não fornece uma leitura, a interface mostra um traço em vez de inventar um valor.'],
-['assets/new-Gamer1.png','Jogos','O jogo roda?','Coloquei os requisitos mínimos e recomendados ao lado dos dados do PC. Cada uma das nove entradas permite consultar sugestões para cinco faixas de hardware.'],
-['assets/new-Completa2.png','Previsões','Estimativa ou medição?','Identifiquei as projeções do FPS Forecast e as condições de cada cenário. Para conferir o resultado no próprio PC, a pessoa pode registrar as taxas de quadros observadas durante a partida.'],
-['assets/market-home.png','Linux','Do clique ao pacote',"Criei uma edição pessoal para Lubuntu com Python e Tkinter. Empacotei o aplicativo em .deb e integrei o APT, o Snap e a autorização do sistema. A prévia é conferida novamente antes da atualização. Validei o pacote e simulei as operações. A instalação em um notebook com Lubuntu ainda precisa de validação nativa."]]
+['assets/inicio-13.png','Visão geral','Por onde começar?','Criei o TechFix para reunir diagnóstico e ajustes do computador. A tela inicial identifica os componentes e oferece pontos de partida conforme a tarefa.'],
+['assets/ajustes-13.png','Ajustes','Escolhas informadas','Organizei 188 ajustes da edição Premium por risco. Separei sugestões e seleção manual. Simulei mudanças, falhas parciais e restauração para testar a recuperação.'],
+['assets/monitor-13.png','Monitoramento','Dados ao vivo','Leio métricas em segundo plano. A captura usa dados de exemplo. Um clique no componente abre sua ficha técnica. Quando o sistema não fornece uma leitura, a interface mostra um traço em vez de inventar um valor.'],
+['assets/requisitos-13.png','Jogos','O jogo roda?','Coloquei os requisitos mínimos e recomendados ao lado dos dados do PC. Cada uma das nove entradas permite consultar sugestões para cinco faixas de hardware.'],
+['assets/fps-13.png','Previsões','Estimativa ou medição?','Separei as estimativas locais das consultas ao FPSHQ e as condições de cada cenário. Para conferir o resultado no próprio PC, a pessoa pode registrar as taxas de quadros observadas durante a partida.'],
+['assets/inicio-13.png','Linux','Do clique ao pacote',"Criei uma edição pessoal para Lubuntu com Python e Tkinter. Empacotei o aplicativo em .deb e integrei o APT, o Snap e a autorização do sistema. A prévia é conferida novamente antes da atualização. Validei o pacote e simulei as operações. A instalação em um notebook com Lubuntu ainda precisa de validação nativa."]]
 const dots=items.slice(0,5).map(([src,name],i)=>{const b=document.createElement('button');b.ariaLabel='Ver '+name;b.onclick=()=>show(i);q('.gallery').append(b);return b})
 let idx=0,pos=0
 function show(i){idx=(i+5)%5;const [src,name,title]=items[idx];$('image').src=src;$('image').alt='TechFix • '+name+' — '+title;$('ix').textContent='0'+(idx+1)+' / 05  ';$('caption').textContent=name;dots.forEach((b,j)=>b.setAttribute('aria-pressed',j===idx))}
