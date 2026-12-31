@@ -208,59 +208,53 @@ body.custom,body.custom *{cursor:none!important}
 .pointer label:empty{display:none}
 @keyframes tear{0%,100%{filter:drop-shadow(-2px 0 #35ffed) drop-shadow(2px 1px #a945ff)}35%{filter:drop-shadow(-6px 2px #00ffea) drop-shadow(6px -2px #f232ff);clip-path:polygon(0 0,100% 0,100% 36%,0 36%,0 46%,100% 46%,100% 100%,0 100%)}70%{filter:drop-shadow(4px 0 #66ffe6) drop-shadow(-4px 1px #b935ff)}}
 }
+.miniCmd{margin-top:32px;border:1px solid #403751;border-radius:6px;background:#090a10;color:#dcd8f0;max-width:470px;overflow:hidden;font:500 clamp(12px,1vw,15px)/1.65 var(--mono)}
+.miniCmd>div{display:flex;align-items:center;justify-content:space-between;padding:6px 13px;background:#211e2e;font-size:12px}
+.miniCmd button{width:34px;height:30px;color:#61ffcb;border:1px solid #504865;border-radius:4px}
+.miniCmd pre{padding:16px;margin:0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;min-height:10em}
+.miniCmd b{color:#60ffd5}.miniCmd span{color:#be9aff}
+footer.between{gap:18px;flex-wrap:wrap}
+footer a:hover{color:var(--accent)}
 
 </style></head>
 <body id="topo"><style>
 #boot{display:none}
-@media screen and (prefers-reduced-motion:no-preference){
+@media screen {
 html.booting{overflow:hidden}
 .booting .wrap{visibility:hidden}
 .booting .wrap *{animation-play-state:paused!important}
-.booting #boot{display:grid;position:fixed;inset:0;z-index:1000;align-items:center;justify-items:center;background:radial-gradient(ellipse at 60% 35%,var(--glow),transparent 70%),var(--bg);color:var(--ink);font-family:var(--mono);padding:5vw}
-#boot>div{width:min(760px,90vw)}
-#boot .terminalbar{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:24px;color:var(--accent);font-size:clamp(12px,1.5vw,16px)}
-#skipBoot{font:500 13px var(--mono);color:var(--copy);padding:9px 12px;border:1px solid var(--line);border-radius:4px}
-#skipBoot:hover{color:var(--signal);border-color:currentColor}
-#boot pre{margin:0;font:500 clamp(11px,2.45vw,21px)/1.62 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;height:min(20em,65svh);overflow:hidden;letter-spacing:-.035em}
-#boot code{font:inherit}
-#boot code:after{content:'';display:inline-block;width:.55em;height:1.04em;vertical-align:-.12em;background:var(--signal)}
-#boot .tag{color:var(--accent)}#boot .val{color:var(--signal)}#boot .note{color:var(--copy);opacity:.83}
-.booting #boot.ready{animation:compile .38s cubic-bezier(.66,0,.4,1) forwards}
-@keyframes compile{0%{opacity:1}28%{transform:translateX(2px);text-shadow:-2px 0 #07e7cb,2px 0 #9d58ff}100%{opacity:0;transform:translateY(-14px)}}
+.booting #boot{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:radial-gradient(ellipse at center,#23183c 0%,#090813 75%);color:#f4f3ff;font-family:var(--mono)}
+#boot .window{width:min(900px,92vw);background:#090a10;border:1px solid #594779;box-shadow:0 22px 84px #030107ab,0 0 56px #9752ff19;border-radius:10px;overflow:hidden}
+#boot .terminalbar{display:flex;align-items:center;gap:13px;padding:10px 18px;background:#211e2e;border-bottom:1px solid #423852;color:#e6e1f7;font-size:clamp(12px,1.3vw,16px)}
+#boot .terminalbar b{color:#65ffcc;background:#080910;padding:2px 6px;border:1px solid #574a78;border-radius:3px}
+#skipBoot{margin-left:auto;font:500 13px var(--mono);color:#e2d9ff;padding:7px 10px;border:1px solid #605473;border-radius:4px}
+#skipBoot:hover{color:#64ffdc;border-color:currentColor}
+#boot .screen{font:500 clamp(12px,2.65vw,20px)/1.48 var(--mono);height:min(27em,76svh);overflow:hidden;padding:clamp(14px,3vw,34px);letter-spacing:-.035em}
+#boot pre,#boot code{font:inherit;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+#boot .path{color:#69ffdd}
+#boot code:after{content:'';display:inline-block;width:.55em;height:1.03em;vertical-align:-.13em;background:#62ffd0}
+#boot .tag{color:#b694ff}#boot .val{color:#62ffd0}#boot .note{color:#b1adc7}
+#boot .logotype{font-size:clamp(20px,5.5vw,43px);line-height:1.3;font-weight:800;color:#c4a9ff;letter-spacing:-.085em;margin:0 0 .3em}
+#boot .logotype span{color:#62ffd0}
+.booting #boot.ready{animation:compile .34s ease-in forwards}
+@keyframes compile{0%{opacity:1}35%{transform:translateX(2px);text-shadow:-2px 0 #07e7cb,2px 0 #9d58ff}100%{opacity:0;transform:translateY(-14px)}}
+@media(max-width:560px){#boot .terminalbar{gap:8px;padding:8px 10px}#skipBoot{font-size:11px}#boot .screen{height:min(28em,75svh)}}
+@media(prefers-reduced-motion:reduce){.booting #boot.ready{animation:none}}
 }
 </style>
-<div id="boot" role="dialog" aria-label="Abertura do portfólio" aria-modal="true"><div>
-<div class="terminalbar"><span>&gt;_ pedro / index.html</span><button id="skipBoot">Pular ↵</button></div>
-<pre aria-hidden="true"><code></code></pre>
+<div id="boot" role="dialog" aria-label="Abertura do portfólio" aria-modal="true">
+<div class="window">
+<div class="terminalbar"><b aria-hidden="true">&gt;_</b> Prompt de Comando<button id="skipBoot">Pular ↵</button></div>
+<div class="screen" aria-hidden="true"><div class="logotype">Pedro Cândido<span>_</span></div><pre><span class="path">C:&#92;Pedro&#92;Portfolio&gt; </span><code></code></pre></div>
 </div></div>
 <script>
 ;(()=>{
  const html=document.documentElement,boot=document.getElementById('boot'),skip=document.getElementById('skipBoot')
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
- if(location.hash||reduced.matches||matchMedia('print').matches){boot.remove();return}
- let raf,finished=false,timer
- function finish(){
-  if(finished)return
-  finished=true
-  cancelAnimationFrame(raf);clearTimeout(timer)
-  html.classList.remove('booting')
-  boot.remove()
-  document.removeEventListener('keydown',onKey)
-  window.removeEventListener('pagehide',finish)
-  window.removeEventListener('hashchange',finish)
-  reduced.removeEventListener('change',finish)
- }
- function onKey(e){if(['Escape','Enter',' '].includes(e.key)){e.preventDefault();finish()}}
- skip.onclick=finish
- document.addEventListener('keydown',onKey)
- window.addEventListener('pagehide',finish)
- window.addEventListener('hashchange',finish)
- reduced.addEventListener('change',finish)
- timer=setTimeout(finish,4800)
- html.classList.add('booting')
- const code=boot.querySelector('code')
+ if(matchMedia('print').matches){boot.remove();return}
+ const code=boot.querySelector('code'),screen=boot.querySelector('.screen')
  const source=[
- '<!-- Pedro Cândido · portfólio -->',
+ 'type index.html','',
  '<main>',
  '  <section class="hero">',
  '    <h1>Da bancada<br>',
@@ -271,21 +265,36 @@ html.booting{overflow:hidden}
  '  <section id="projeto">',
  '    <!-- TechFix + projetos -->',
  '  </section>',
- '</main>'
+ '</main>','',
+ 'C:\\Pedro\\Portfolio> start index.html'
  ].join('\n')
- let end=0
+ let position=0
  const parts=source.match(/<!--.*?-->|"[^"]*"|<[/]?[a-z0-9]+|>|[^"<>]+/gi).map(token=>{
   const node=document.createElement('span')
   node.className=token.startsWith('<!--')?'note':token.startsWith('"')?'val':/^[<>]/.test(token)?'tag':''
-  const start=end
-  end+=token.length
-  return {node,token,start,end}
+  const start=position
+  position+=token.length
+  return {node,token,start,end:position}
  })
- const start=performance.now()
- let index=0
- function type(now){
+ let index=0,elapsed=0,last=0,finished=false,timer,raf
+ function finish(){
   if(finished)return
-  const elapsed=now-start,amount=Math.max(0,Math.floor((elapsed-90)*source.length/2900))
+  finished=true;cancelAnimationFrame(raf);clearTimeout(timer)
+  html.classList.remove('booting');boot.remove()
+  document.removeEventListener('keydown',onKey)
+  document.removeEventListener('visibilitychange',syncBoot)
+  window.removeEventListener('pagehide',finish)
+  window.removeEventListener('hashchange',finish)
+  reduced.removeEventListener('change',finish)
+  document.dispatchEvent(new Event('terminalready'))
+ }
+ function onKey(e){if(['Escape','Enter',' '].includes(e.key)){e.preventDefault();finish()}}
+ function type(now){
+  if(finished||document.hidden)return
+  if(last)elapsed+=Math.max(0,Math.min(90,now-last))
+  last=now
+  const command=source.lastIndexOf('C:')
+  const amount=Math.floor(elapsed<690?elapsed/690*15:elapsed<2880?15+(elapsed-690)/2190*(command-15):command+(elapsed-2880)/630*(source.length-command))
   while(index<parts.length){
    const part=parts[index]
    if(!part.node.isConnected)code.append(part.node)
@@ -293,14 +302,28 @@ html.booting{overflow:hidden}
    if(amount<part.end)break
    index++
   }
-  code.parentNode.scrollTop=code.parentNode.scrollHeight
-  if(elapsed>=3280){
+  if(screen.scrollHeight>screen.clientHeight)screen.scrollTop=screen.scrollHeight
+  if(elapsed>=3780){
    boot.classList.add('ready')
    boot.addEventListener('animationend',finish,{once:true})
-   clearTimeout(timer);timer=setTimeout(finish,440)
+   clearTimeout(timer);timer=setTimeout(finish,400)
   }else raf=requestAnimationFrame(type)
  }
- raf=requestAnimationFrame(type)
+ function syncBoot(){
+  cancelAnimationFrame(raf);clearTimeout(timer);last=0
+  if(document.hidden||finished)return
+  if(reduced.matches){code.textContent=source;timer=setTimeout(finish,1150);return}
+  timer=setTimeout(finish,6200)
+  raf=requestAnimationFrame(type)
+ }
+ skip.onclick=finish
+ document.addEventListener('keydown',onKey)
+ window.addEventListener('pagehide',finish)
+ window.addEventListener('hashchange',finish)
+ document.addEventListener('visibilitychange',syncBoot)
+ reduced.addEventListener('change',finish)
+ html.classList.add('booting')
+ syncBoot()
 })()
 </script>
 
@@ -397,9 +420,11 @@ html.booting{overflow:hidden}
 <details><summary><span class="counter">04</span><span>Lembra<small>Um alarme que avisa a tempo</small></span></summary><p>Tenho facilidade para esquecer compromissos. Se um alarme toca às duas para uma reunião às duas, já perdi o tempo de me preparar. Criei o Lembra para escolher quando quero receber o primeiro aviso e com que frequência ele deve se repetir. Também separei as tarefas do dia dos eventos futuros, para conseguir planejar a semana sem perder de vista o que preciso fazer hoje.</p></details>
 <details><summary><span class="counter">05</span><span>OrçaFácil<small>Do orçamento ao recibo</small></span></summary><p>Na minha assistência técnica, os dados que anoto ao receber um aparelho voltam a aparecer no orçamento, na ordem de serviço e no recibo. Queria evitar preencher as mesmas informações a cada etapa e diminuir a chance de errar na hora de copiar. Esse foi o ponto de partida do OrçaFácil. Depois, adaptei os campos para que um comerciante ou outro prestador de serviços também pudesse usar o mesmo fluxo.</p></details>
 </div></section>
-<section class="about" id="sobre"><div><div class="eyebrow">04 &nbsp; / &nbsp; Sobre mim</div><h2>Pedro Cândido</h2><div class="art"><canvas id="knot" aria-hidden="true"></canvas><div class="artline"><button id="spin" aria-label="Pausar animação">Ⅱ</button></div></div>
+<section class="about" id="sobre"><div><div class="eyebrow">04 &nbsp; / &nbsp; Sobre mim</div><h2>Pedro Cândido</h2><div class="miniCmd"><div> &gt;_ cmd.exe <button id="cmdPause" aria-label="Pausar comandos">Ⅱ</button></div><pre aria-hidden="true"><b>C:&#92;Pedro&gt;</b> cd Portfolio
+<b>C:&#92;Pedro&#92;Portfolio&gt;</b> <span id="cmdText">whoami</span>▍
+<span id="cmdReply">Pedro Cândido</span></pre></div>
 </div><div><p>Desenvolvo sites e aplicativos para pequenas empresas e profissionais autônomos. Minha experiência com assistência técnica me ensinou a começar pelo dia a dia de quem vai usar o sistema. No OrçaFácil, por exemplo, o cliente é cadastrado uma vez e os mesmos dados acompanham o orçamento, a ordem de serviço e o recibo.</p><div class="contact"><a href="https://github.com/crzlx">GitHub / crzlx ↗</a><a href="mailto:pedroscandido289@gmail.com">pedroscandido289@gmail.com ↗</a></div></div></section>
-</main><footer class="between"><span>Pedro Cândido / Portfólio</span><a href="#topo">Voltar ao topo ↑</a></footer></div>
+</main><footer class="between"><span>Pedro Cândido / Portfólio</span><a href="?intro=cmd">Rever abertura</a><a href="#topo">Voltar ao topo ↑</a></footer></div>
 <dialog aria-label="Apresentação do TechFix" id="viewer"><div class="viewer"><div class="between"><strong>Pedro Cândido / TechFix</strong><button id="close" class="pill">Fechar ×</button></div><div class="stage"><article aria-live="polite"><div class="eyebrow" id="kind"></div><h2 id="heading"></h2><p id="story"></p></article><img id="slide" alt=""></div>
 <div class="between"><span class="controls"><button id="back" class="round" aria-label="Slide anterior">←</button><span id="num"></span><button id="forward" class="round" aria-label="Próximo slide">→</button></span><button id="enlarge" class="pill">Ampliar</button></div></div></dialog>
 <div class="print"></div>
@@ -413,87 +438,13 @@ function labelTheme(){
 }
 labelTheme()
 theme.onclick=()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';labelTheme();try{localStorage.setItem('pedro-theme',root.dataset.theme)}catch{}}
-const canvas=$('knot'),ctx=canvas.getContext('2d')
-let running=!matchMedia('(prefers-reduced-motion: reduce)').matches,phase=0,visible=true
-function draw(){
- const light=document.documentElement.dataset.theme==='light',t=phase,s=Math.sin,c=Math.cos
- ctx.setTransform(canvas.width/1150,0,0,canvas.height/950,0,0);ctx.clearRect(0,0,1150,950)
- ctx.save()
- ctx.translate(575,475);ctx.rotate(-.19+.04*s(t*.6));ctx.translate(-575,-475)
- ctx.globalCompositeOperation=light?'source-over':'lighter'
- function halo(x,y,r,color){
- const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,2*r,2*r)
- }
- halo(500+70*c(t),460,419,light?'#a958ff28':'#6111db3d')
- halo(780,390+85*s(t),305,light?'#6244ed19':'#401efb26')
- const colors=light?['#4829ec','#8134e3','#b12dc5','#7421d5','#3632e8','#883fe4']:['#3824ed','#7e35ff','#e47afa','#813cfe','#5263ff','#a050fb']
- const g=ctx.createLinearGradient(10,0,1140,0)
- ;[0,.2,.38,.57,.79,1].forEach((pos,i)=>g.addColorStop(pos,colors[i]+(i===0||i===5?'00':'ff')))
- function wave(u,k,j){
- let x=u*1150,a=6.28318*u,fall=s(a*.5)
- let y=j===0?440+195*s(a*1.18+t*.62+k*2.2)+100*c(a*1.84-t*.77+k)+k*230:
- j===1?470+175*c(a*1.22-t*.64+k*2.7)+80*s(a*2.0+t*.71)+k*160:
- 470+145*s(a*1.45+t*.85+k*1.9)+k*330
- return [x,475+(y-475)*(.54+.46*fall)]
- }
- for(let j of [2,1,0]){
- const count=j===2?32:64
- ctx.strokeStyle=g
- for(let i=0;i<count;i++){
- let k=i/(count-1)-.5
- ctx.beginPath()
- for(let b=0;b<=88;b++){const [x,y]=wave(b/88,k,j);ctx.lineTo(x,y)}
- ctx.lineWidth=j===2?1.4:2.2
- ctx.globalAlpha=(j===2?.24:j===1?.42:.68)*(.78+.22*c(k*6.28))
- ctx.stroke()
- if(i===0||i===count-1){ctx.lineWidth=9;ctx.globalAlpha=.065;ctx.stroke()}
- }
- }
- for(let i=0;i<118;i++){
- const u=(i*.618034+t*.022)%1
- const [x,y]=wave(u,s(i*18.75)*.69,i%3)
- ctx.globalAlpha=s(u*Math.PI)**2*(.5+.4*s(i*13+t*1.7))
- ctx.fillStyle=light?'#6c38d6':'#edd9ff'
- ctx.beginPath();ctx.arc(x,y+50*s(i*47+t),i%11===0?3.2:1.65,0,Math.PI*2);ctx.fill()
- }
- ctx.restore()
- ctx.globalCompositeOperation='destination-in'
- const mask=ctx.createLinearGradient(0,0,1150,0)
- for(let pos of [0,.08,.92,1])mask.addColorStop(pos,pos===0||pos===1?'transparent':'black')
- ctx.fillStyle=mask;ctx.fillRect(0,0,1150,950)
- ctx.globalCompositeOperation='source-over'
-}
-new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})
-function size(){
- const w=Math.round(Math.min(1150,Math.max(430,canvas.clientWidth*Math.max(1.25,devicePixelRatio))))
- if(w===canvas.width)return
- canvas.width=w;canvas.height=Math.round(w*950/1150);draw()
-}
-new ResizeObserver(size).observe(canvas)
-size()
-function label(){$('spin').textContent=running?'Ⅱ':'▶';$('spin').ariaLabel=running?'Pausar animação':'Animar ilustração'}
-label();$('spin').onclick=()=>{running=!running;label()}
-new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(canvas)
-let last=0,nextFrame=0
-function tick(t){
- if(running&&visible&&!document.hidden&&!$('viewer').open){
-  if(t>=nextFrame-1.0){
-   phase+=last?Math.min(50,t-last)*.00046:0
-   last=t
-   nextFrame=(nextFrame && t-nextFrame<12?nextFrame:t)+1000/60
-   draw()
-  }
- }else{last=nextFrame=0}
- requestAnimationFrame(tick)
-}
-requestAnimationFrame(tick)
 const items=[
 ['assets/market-home.png','Visão geral','Por onde começar?','Criei o TechFix para reunir diagnóstico e ajustes do computador. A tela inicial identifica os componentes e oferece pontos de partida conforme a tarefa.'],
 ['assets/new-Completalibrary.png','Ajustes','Escolhas informadas','Organizei 164 ajustes da edição Completa por risco. Separei sugestões e seleção manual. Simulei mudanças, falhas parciais e restauração para testar a recuperação.'],
 ['assets/market-detail0.png','Monitoramento','Dados ao vivo','Leio métricas em segundo plano. Um clique no componente abre sua ficha técnica. Quando o sistema não fornece uma leitura, a interface mostra um traço em vez de inventar um valor.'],
 ['assets/new-Gamer1.png','Jogos','O jogo roda?','Coloquei os requisitos mínimos e recomendados ao lado dos dados do PC. Cada uma das nove entradas permite consultar sugestões para cinco faixas de hardware.'],
 ['assets/new-Completa2.png','Previsões','Estimativa ou medição?','Identifiquei as projeções do FPS Forecast e as condições de cada cenário. Para conferir o resultado no próprio PC, a pessoa pode registrar as taxas de quadros observadas durante a partida.'],
-[canvas.toDataURL(),'Linux','Do clique ao pacote',"Criei uma edição pessoal para Lubuntu com Python e Tkinter. Empacotei o aplicativo em .deb e integrei o APT, o Snap e a autorização do sistema. A prévia é conferida novamente antes da atualização. Validei o pacote e simulei as operações. A instalação em um notebook com Lubuntu ainda precisa de validação nativa."]]
+['assets/market-home.png','Linux','Do clique ao pacote',"Criei uma edição pessoal para Lubuntu com Python e Tkinter. Empacotei o aplicativo em .deb e integrei o APT, o Snap e a autorização do sistema. A prévia é conferida novamente antes da atualização. Validei o pacote e simulei as operações. A instalação em um notebook com Lubuntu ainda precisa de validação nativa."]]
 const dots=items.slice(0,5).map(([src,name],i)=>{const b=document.createElement('button');b.ariaLabel='Ver '+name;b.onclick=()=>show(i);q('.gallery').append(b);return b})
 let idx=0,pos=0
 function show(i){idx=(i+5)%5;const [src,name,title]=items[idx];$('image').src=src;$('image').alt='TechFix • '+name+' — '+title;$('ix').textContent='0'+(idx+1)+' / 05  ';$('caption').textContent=name;dots.forEach((b,j)=>b.setAttribute('aria-pressed',j===idx))}
@@ -596,11 +547,11 @@ function sync(){
  cancelAnimationFrame(frame);lastTime=0
  $('freeze').textContent=active?'Ⅱ':'▶'
  $('freeze').ariaLabel=active?'Pausar animação do terminal':'Animar terminal'
- if(inView&&active)frame=requestAnimationFrame(animate)
+ if(inView&&active&&!$('boot'))frame=requestAnimationFrame(animate)
 }
 $('freeze').onclick=()=>{active=!active;sync()}
 reduce.addEventListener('change',()=>{active=!reduce.matches;sync()})
-document.addEventListener('visibilitychange',sync);$('viewer').addEventListener('toggle',sync)
+document.addEventListener('terminalready',sync);document.addEventListener('visibilitychange',sync);$('viewer').addEventListener('toggle',sync)
 new IntersectionObserver(([e])=>{inView=e.isIntersecting;sync()}).observe(display)
 new MutationObserver(()=>{ink();drawTerminal()}).observe(root,{attributes:true,attributeFilter:['data-theme']})
 ink();drawTerminal();sync()
@@ -619,5 +570,30 @@ const observer=new IntersectionObserver(entries=>{for(const entry of entries){
  }
 }},{threshold:.07})
 document.querySelectorAll('#numeros h2,.stats,.case,main>article,.origins h2,.origins details,.about').forEach(el=>observer.observe(el))
+})()
+;(()=>{
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+ const panel=document.querySelector('.miniCmd'),cmd=$('cmdText'),answer=$('cmdReply'),toggle=$('cmdPause')
+ const lines=[['whoami','Pedro Cândido'],['echo %PROJETO%','TechFix'],['dir /b sites','Copo Roxo   OrçaFácil'],['dir /b apps','Rabisco   Lembra'],['echo %PERFIL%','Desenvolvedor de software']]
+ let running=!reduce.matches,shown=false,timer,index=0,step=0
+ function tick(){
+  const [command,reply]=lines[index]
+  cmd.textContent=command.slice(0,step)
+  answer.textContent=step>command.length?reply:''
+  step++
+  if(step>command.length+1){step=0;index=(index+1+Math.floor(Math.random()*(lines.length-1)))%lines.length;timer=setTimeout(tick,2450)}
+  else timer=setTimeout(tick,90)
+ }
+ function sync(){
+  clearTimeout(timer)
+  toggle.textContent=running?'Ⅱ':'▶'
+  toggle.ariaLabel=running?'Pausar comandos':'Animar comandos'
+  if(running&&shown&&!document.hidden&&!$('viewer').open&&!$('boot'))timer=setTimeout(tick,240)
+ }
+ toggle.onclick=()=>{running=!running;sync()}
+ reduce.addEventListener('change',()=>{running=!reduce.matches;sync()})
+ new IntersectionObserver(([entry])=>{shown=entry.isIntersecting;sync()}).observe(panel)
+ document.addEventListener('visibilitychange',sync);document.addEventListener('terminalready',sync)
+ $('viewer').addEventListener('toggle',sync);sync()
 })()
 </script></body></html>
