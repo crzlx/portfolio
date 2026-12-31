@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pedro Cândido — Aplicativos e sites</title>
-<meta name="description" content="Portfólio de Pedro Cândido. Veja como desenvolvi o TechFix, da interface de monitoramento à automação de tarefas no Linux.">
-<script>try{if(localStorage.getItem('pedro-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+<meta name="description" content="Portfólio de Pedro Cândido. Da bancada ao código. Conheça meus cinco projetos de software e as histórias por trás deles.">
+<script>try{if(localStorage.getItem('pedro-theme')!=='dark')document.documentElement.dataset.theme='light'}catch{}</script>
 <style>
 @font-face{font-family:Manrope;src:url(assets/manrope.ttf) format("truetype");font-weight:200 800;font-display:swap}
 *{box-sizing:border-box}
@@ -106,20 +106,84 @@ h1{font-size:clamp(38px,5.1vw,78px);font-weight:750;letter-spacing:-.055em;margi
 .origins details p{max-width:68ch;margin-left:48px}
 @media(max-width:680px){.origins details p{margin-left:0}.origins summary small{font-size:14px}}
 @media(min-width:841px) and (max-width:1050px){nav{gap:15px;font-size:13px}}
+:root[data-theme=light]{--bg:#f7f5ef;--ink:#18171c;--copy:#39363f;--accent:#7035eb;--line:#dbd8d2}
+.wrap{max-width:1216px;width:84%}
+html{scroll-padding-top:80px;overflow-x:clip}
+header{height:76px;position:sticky;top:0;z-index:12;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);border:0}
+header:before{content:'';position:absolute;inset:0 calc(50% - 50vw);background:inherit;z-index:-1}
+header:after{content:'';position:absolute;top:0;left:calc(50% - 50vw);width:100vw;height:3px;background:var(--accent);transform-origin:left;transform:scaleX(var(--read,0))}
+.brand{gap:0;letter-spacing:-.05em;word-spacing:.06em;font-size:22px;font-weight:800}
+.brand span{color:var(--accent);font-size:1.35em;line-height:.7}
+nav{margin-left:auto;margin-right:32px;gap:25px;font-weight:600}
+#theme span{display:none}#theme{padding:11px}
+#present{background:var(--ink);color:var(--bg);border:0}
+.hero{display:flex;flex-direction:column;justify-content:center;align-items:stretch;min-height:calc(100svh - 100px);padding:3vh 0 6vh;gap:clamp(34px,4.8vh,80px)}
+.kicker{font:650 clamp(11px,1vw,14px)/1.4 Manrope;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.kicker:before{content:'';width:9px;height:9px;background:var(--accent);border-radius:50%;flex:none}
+.hero h1{font-size:min(14.95vw,217px);line-height:1.02;letter-spacing:-.067em;word-spacing:.065em;font-weight:800;margin:0 0 .20em -.055em}
+.hero h1 span{display:block;color:var(--ink);white-space:nowrap}
+.hero em,#numeros em{font-style:normal;color:var(--accent);position:relative}
+.hero b{color:var(--accent)}
+.hero svg{position:absolute;width:103%;height:19%;bottom:-15%;left:-1%;fill:none;stroke:currentColor;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.lead{display:flex;align-items:flex-end;justify-content:space-between;gap:28px}
+.lead p{max-width:620px;font-size:clamp(18px,1.55vw,23px);letter-spacing:-.022em;line-height:1.54}
+.lead a{display:flex;align-items:center;gap:15px;font-size:14px;font-weight:700}
+.lead a span{border:1px solid var(--line);display:grid;place-items:center;border-radius:50%;width:48px;height:48px;font-size:23px;transition:.3s}
+.lead a:hover span{background:var(--accent);color:var(--bg);transform:translateY(5px)}
+#numeros{background:#191722;box-shadow:0 0 0 100vmax #191722;clip-path:inset(0 -100vmax);color:white;--accent:#bf9aff;padding:clamp(70px,10vw,150px) 0}
+#numeros h2,.origins h2,.about h2{font-size:clamp(43px,6vw,90px);line-height:1.04;letter-spacing:-.07em;margin:34px 0;max-width:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:75px}
+.stats > *{padding:0 2vw;border-left:1px solid #ffffff42;font-weight:600}.stats > :first-child{padding:0;border:none}
+.stats strong{display:block;font-size:clamp(80px,10vw,150px);line-height:1.15;letter-spacing:-.08em;color:var(--accent);font-weight:800}
+#projeto{padding-top:60px}
+main :is(#copo-roxo,#rabisco,#lembra,#orca-facil){background:none;border:none;border-top:1px solid var(--line);border-radius:0;padding:6vw 0;grid-template-columns:1fr 1.3fr;gap:6%;margin-top:30px}
+main :is(#copo-roxo,#rabisco,#lembra,#orca-facil) h2{font-size:clamp(42px,5vw,80px);letter-spacing:-.07em}
+main :is(#rabisco,#orca-facil) img{order:-1}
+main :is(#rabisco,#orca-facil){grid-template-columns:1.3fr 1fr}
+.demoImage{display:block;overflow:hidden;border-radius:14px}.demoImage img{transition:transform .65s}.demoImage:hover img{transform:scale(1.045)}
+main article a.demoImage{padding:0!important;margin:0!important}
+main :is(#rabisco,#orca-facil) .demoImage{order:-1}
+.about .art{max-width:420px}
+@media(max-width:1000px){nav{display:none}.lead{flex-direction:column;align-items:start}.hero{min-height:auto;padding:70px 0}.wrap{width:89%}}
+@media(max-width:850px){main :is(#copo-roxo,#rabisco,#lembra,#orca-facil){grid-template-columns:1fr;gap:24px;padding:44px 0}main :is(#rabisco,#orca-facil) .demoImage{order:0}main article .demoImage img{max-width:none}}
+@media(max-width:680px){.hero{padding:50px 0 65px;gap:40px}.hero h1{font-size:15.8vw}.brand{font-size:17px}.tools{gap:7px}#theme{padding:7px}#present{padding:10px;font-size:12px}.kicker{font-size:10px}.stats{grid-template-columns:1fr;margin-top:34px}.stats > *,.stats > :first-child{display:flex;align-items:center;gap:24px;padding:18px 0;border:0;border-top:1px solid #ffffff42;font-size:14px}.stats strong{font-size:52px;min-width:85px}.lead p{font-size:17px}.about .art{margin:0 auto 28px}}
+@media(max-width:370px){#present i{display:none}.brand{font-size:15px}}
+@media(prefers-reduced-motion:no-preference){
+.hero h1 span{animation:rise .85s cubic-bezier(.19,1,.22,1) backwards}.hero h1 span+span{animation-delay:.13s}
+.hero path{stroke-dasharray:1;animation:drawLine .8s .48s both}
+@keyframes drawLine{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.enter{animation:rise .8s cubic-bezier(.2,.7,.3,1) both}
+}
+.pointer{display:none}
+@media(pointer:fine) and (prefers-reduced-motion:no-preference){
+.custom .wrap,.custom .wrap *{cursor:none!important}
+.pointer{display:block;position:fixed;top:0;left:0;pointer-events:none;z-index:99;mix-blend-mode:difference}
+.pointer i{position:absolute;transform:translate(-50%,-50%);width:15px;height:15px;border-radius:50%;background:#95ff52;transition:width .2s,height .2s,border-radius .22s;display:grid;place-items:center;color:black;font:800 13px Manrope;font-style:normal}
+.pointer[data-mode=text] i{width:4px;height:48px;border-radius:3px}
+.pointer[data-mode=big] i{width:5px;height:95px;border-radius:4px}
+.pointer[data-mode=link] i{width:34px;height:34px}
+.pointer[data-mode=demo]{mix-blend-mode:normal}.pointer[data-mode=demo] i{width:90px;height:90px;background:#7035eb;color:white}
+}
+.stats button{text-align:left}.stats :is(a,button):hover strong{color:white}.stats strong{transition:color .3s}.hero em{transition:color .35s}.hero em:hover{color:#dd427a}
 </style></head>
 <body id="topo">
 <div class="wrap">
-<header><a class="brand" href="#topo" aria-label="Pedro Cândido, início">Pedro Cândido</a>
-<nav><a href="#projeto">Projetos</a><a href="#historias">Inspirações</a><a href="#sobre">Sobre</a></nav>
+<header><a class="brand" href="#topo" aria-label="Pedro Cândido, início">Pedro Cândido<span>.</span></a>
+<nav><a href="#numeros">Em números</a><a href="#projeto">Projetos</a><a href="#historias">Inspirações</a><a href="#sobre">Sobre</a></nav>
 <div class="tools"><button id="theme" type="button" aria-label="Ativar tema claro"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g><path class="moon" d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><span>Tema claro</span></button><button class="pill solid" id="present"><i class="play"></i> Apresentar</button></div></header>
 <main>
 <section class="hero">
-<div class="intro"><div class="eyebrow">Portfólio de programação</div><h1>Pedro Cândido</h1>
-<p>Desenvolvo aplicativos e sites que simplificam tarefas técnicas.</p>
-<div class="row"><a class="pill solid" href="#projeto">Ver projetos <span class="arrow">↓</span></a><a class="secondary" href="#sobre">Sobre mim <span>↗</span></a></div></div>
-<div class="art"><canvas id="knot" aria-hidden="true"></canvas><div class="artline"><button id="spin" aria-label="Pausar animação">Ⅱ</button></div></div>
+<div class="kicker">Desenvolvedor de software &nbsp; / &nbsp; Pedro Cândido</div>
+<h1><span>Da bancada</span> <span>ao <em>código<svg aria-hidden="true" viewBox="0 0 600 46" preserveAspectRatio="none"><path pathLength="1" d="M6 37 Q244 -6 589 15 Q442 13 329 35"/></svg></em><b>.</b></span></h1>
+<div class="lead"><p>Sou Pedro Cândido, desenvolvedor e dono da assistência técnica TechFix. Entre um conserto e outro, comecei a criar ferramentas para o meu trabalho. Hoje desenvolvo sites e aplicativos para quem também toca o próprio negócio.</p>
+<a href="#numeros">Conheça meu trabalho <span>↓</span></a></div>
 </section>
-<section id="projeto"><div class="between titlebar"><h2 class="eyebrow">Projeto em destaque</h2><span class="counter">01 / 05</span></div>
+<section id="numeros"><div class="kicker">01 &nbsp; / &nbsp; Meu trabalho em números</div>
+<h2>O que saiu <em>da bancada.</em></h2>
+<div class="stats"><a href="#projeto"><strong>5</strong>projetos para explorar ↘</a><div><strong>4</strong>edições do TechFix</div><button id="showAdjust"><strong>164</strong>ajustes na edição Completa ↗</button></div>
+</section>
+<section id="projeto"><div class="between titlebar"><h2 class="eyebrow">02 &nbsp; / &nbsp; Projetos selecionados</h2><span class="counter">01 / 05</span></div>
 <div class="case"><article><h2>TechFix</h2><p>Um aplicativo para entender o desempenho do computador, revisar ajustes do Windows e decidir o que mudar.</p>
 <div class="tags"><span>Python</span><span>PySide6</span><span>Windows</span><span>Linux</span></div>
 <button class="pill" id="openCase">Explorar projeto <span class="arrow">↗</span></button></article>
@@ -162,14 +226,15 @@ h1{font-size:clamp(38px,5.1vw,78px);font-weight:750;letter-spacing:-.055em;margi
 </div>
 <img src="assets/orca-facil.png" width="1360" height="970" loading="lazy" alt="Orçamento de assistência técnica com peças, mão de obra e prévia do documento">
 </article>
-<section class="content origins" id="historias" aria-labelledby="origens"><div class="eyebrow">Inspirações</div><h2 id="origens">Por trás dos projetos</h2><div class="folds">
+<section class="content origins" id="historias" aria-labelledby="origens"><div class="eyebrow">03 &nbsp; / &nbsp; Inspirações</div><h2 id="origens">Por trás dos projetos</h2><div class="folds">
 <details open><summary><span class="counter">01</span><span>TechFix<small>Da bancada para o aplicativo</small></span></summary><p>O TechFix leva o nome da minha assistência técnica. Na bancada, lido com computadores de configurações bem diferentes e preciso decidir quais ajustes fazem sentido para cada máquina. Quis transformar essa experiência em um produto que eu pudesse oferecer também a quem prefere cuidar do próprio PC. Por isso, organizei os ajustes por finalidade e nível de risco, com explicações para ajudar a pessoa a decidir o que aplicar.</p></details>
 <details><summary><span class="counter">02</span><span>Copo Roxo<small>Um turno visto do balcão</small></span></summary><p>Sempre gostei de desenvolver sistemas comerciais. Entre os pedidos que recebo, uma questão me interessa em especial. Como registrar uma venda sem atrapalhar o atendimento? Escolhi uma açaiteria para explorar essa ideia. Um adicional muda o preço, precisa aparecer na comanda e consome estoque. Foi seguindo o caminho de um único copo que desenhei o fluxo do pedido até o fechamento do caixa.</p></details>
 <details><summary><span class="counter">03</span><span>Rabisco<small>Meu jeito de fazer anotações</small></span></summary><p>Gosto de fazer anotações e nem sempre consigo explicar uma ideia só com palavras. Às vezes, um desenho ao lado de uma frase resolve. Foi assim que pensei no Rabisco, um caderno em que posso escolher a letra, desenhar e destacar trechos com adesivos. A possibilidade de juntar fotos e áudios surgiu da mesma vontade de guardar o contexto da ideia na própria página.</p></details>
 <details><summary><span class="counter">04</span><span>Lembra<small>Um alarme que avisa a tempo</small></span></summary><p>Tenho facilidade para esquecer compromissos. Se um alarme toca às duas para uma reunião às duas, já perdi o tempo de me preparar. Criei o Lembra para escolher quando quero receber o primeiro aviso e com que frequência ele deve se repetir. Também separei as tarefas do dia dos eventos futuros, para conseguir planejar a semana sem perder de vista o que preciso fazer hoje.</p></details>
 <details><summary><span class="counter">05</span><span>OrçaFácil<small>Do orçamento ao recibo</small></span></summary><p>Na minha assistência técnica, os dados que anoto ao receber um aparelho voltam a aparecer no orçamento, na ordem de serviço e no recibo. Queria evitar preencher as mesmas informações a cada etapa e diminuir a chance de errar na hora de copiar. Esse foi o ponto de partida do OrçaFácil. Depois, adaptei os campos para que um comerciante ou outro prestador de serviços também pudesse usar o mesmo fluxo.</p></details>
 </div></section>
-<section class="about" id="sobre"><div><div class="eyebrow">Sobre mim</div><h2>Pedro Cândido</h2></div><div><p>Desenvolvo sites e aplicativos para pequenas empresas e profissionais autônomos. Minha experiência com assistência técnica me ensinou a começar pelo dia a dia de quem vai usar o sistema. No OrçaFácil, por exemplo, o cliente é cadastrado uma vez e os mesmos dados acompanham o orçamento, a ordem de serviço e o recibo.</p><div class="contact"><a href="https://github.com/crzlx">GitHub / crzlx ↗</a><a href="mailto:pedroscandido289@gmail.com">pedroscandido289@gmail.com ↗</a></div></div></section>
+<section class="about" id="sobre"><div><div class="eyebrow">04 &nbsp; / &nbsp; Sobre mim</div><h2>Pedro Cândido</h2><div class="art"><canvas id="knot" aria-hidden="true"></canvas><div class="artline"><button id="spin" aria-label="Pausar animação">Ⅱ</button></div></div>
+</div><div><p>Desenvolvo sites e aplicativos para pequenas empresas e profissionais autônomos. Minha experiência com assistência técnica me ensinou a começar pelo dia a dia de quem vai usar o sistema. No OrçaFácil, por exemplo, o cliente é cadastrado uma vez e os mesmos dados acompanham o orçamento, a ordem de serviço e o recibo.</p><div class="contact"><a href="https://github.com/crzlx">GitHub / crzlx ↗</a><a href="mailto:pedroscandido289@gmail.com">pedroscandido289@gmail.com ↗</a></div></div></section>
 </main><footer class="between"><span>Pedro Cândido / Portfólio</span><a href="#topo">Voltar ao topo ↑</a></footer></div>
 <dialog aria-label="Apresentação do TechFix" id="viewer"><div class="viewer"><div class="between"><strong>Pedro Cândido / TechFix</strong><button id="close" class="pill">Fechar ×</button></div><div class="stage"><article aria-live="polite"><div class="eyebrow" id="kind"></div><h2 id="heading"></h2><p id="story"></p></article><img id="slide" alt=""></div>
 <div class="between"><span class="controls"><button id="back" class="round" aria-label="Slide anterior">←</button><span id="num"></span><button id="forward" class="round" aria-label="Próximo slide">→</button></span><button id="enlarge" class="pill">Ampliar</button></div></div></dialog>
@@ -290,4 +355,41 @@ q('.print').insertAdjacentHTML('beforeend','<section class="sheet"><div class="e
 q('.print').insertAdjacentHTML('beforeend','<section class="sheet"><div class="eyebrow">Produtividade</div><h2>Rabisco</h2><img src="assets/rabisco-midia.png" alt="Nota ilustrada no Rabisco com lista de atividades e uma xícara desenhada à mão"><p>Protótipo de caderno digital que combina texto, desenho livre e adesivos na mesma página. Dá para tirar fotos, anexar áudios e enviar uma cópia da nota para outra pessoa abrir no Rabisco.</p><a href="https://crzlx.github.io/rabisco/">Testar demonstração ↗</a><div class="counter">Pedro Cândido • Protótipo web</div></section>')
 q('.print').insertAdjacentHTML('beforeend','<section class="sheet"><div class="eyebrow">Organização pessoal</div><h2>Lembra</h2><img src="assets/lembra.png" alt="Agenda do Lembra com uma tarefa urgente às 14h e avisos a cada cinco minutos"><p>Agenda pessoal para separar tarefas diárias de eventos. Dá para marcar compromissos urgentes, escolher quando o primeiro aviso toca e repetir o alarme até a hora marcada.</p><a href="https://crzlx.github.io/lembra/">Testar demonstração ↗</a><div class="counter">Pedro Cândido • Protótipo web</div></section>')
 q('.print').insertAdjacentHTML('beforeend','<section class="sheet"><div class="eyebrow">Gestão comercial</div><h2>OrçaFácil</h2><img src="assets/orca-facil.png" alt="Orçamento de assistência técnica com peças, mão de obra e prévia do documento"><p>Protótipo para assistência técnica, comércio e prestação de serviços. O perfil adapta o orçamento ao negócio. Após a aprovação, os mesmos dados geram o pedido ou a ordem de serviço e, com o pagamento registrado, o recibo.</p><a href="https://crzlx.github.io/orca-facil/">Testar demonstração ↗</a><div class="counter">Pedro Cândido • Protótipo web</div></section>')
+;(()=>{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+for(const card of document.querySelectorAll('main>article')){
+ const pic=card.querySelector('img'),link=card.querySelector('a.secondary').cloneNode(false)
+ link.className='demoImage'
+ link.setAttribute('aria-label','Testar '+card.querySelector('h2').textContent)
+ pic.replaceWith(link);link.append(pic)
+}
+function progress(){root.style.setProperty('--read',Math.min(1,scrollY/Math.max(1,root.scrollHeight-innerHeight)))}
+addEventListener('scroll',progress,{passive:true});progress()
+const pointer=document.createElement('div')
+pointer.className='pointer';pointer.hidden=true;pointer.setAttribute('aria-hidden','true')
+const center=document.createElement('i');pointer.append(center);document.body.append(pointer)
+function resetPointer(){document.body.classList.remove('custom');pointer.style.visibility='hidden'}
+resetPointer()
+addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse'||reduce.matches||!e.target.closest('.wrap')||$('viewer').open)return resetPointer()
+ pointer.hidden=false;pointer.style.visibility='visible';document.body.classList.add('custom')
+ pointer.style.transform='translate3d('+e.clientX+'px,'+e.clientY+'px,0)'
+ const t=e.target,mode=t.closest('.demoImage,.shot')?'demo':t.closest('a,button,summary')?'link':t.closest('h1,h2')?'big':t.closest('p')?'text':'idle'
+ if(pointer.dataset.mode!==mode){pointer.dataset.mode=mode;center.textContent=mode==='demo'?(t.closest('.shot')?'Ampliar':'Testar ↗'):''}
+},{passive:true})
+document.addEventListener('pointerleave',resetPointer);addEventListener('blur',resetPointer);$('viewer').addEventListener('toggle',resetPointer);$('showAdjust').onclick=()=>openSlide(1)
+const observer=new IntersectionObserver(entries=>{for(const entry of entries){
+ if(!entry.isIntersecting)continue
+ const el=entry.target;observer.unobserve(el)
+ if(reduce.matches)continue
+ el.classList.add('enter')
+ if(el.matches('.stats')){
+ const list=[...el.querySelectorAll('strong')].map(node=>[node,Number(node.textContent)])
+ const begin=performance.now()
+ function count(now){const f=Math.min(1,Math.max(0,(now-begin)/950));for(const [node,n] of list)node.textContent=Math.round(n*(1-(1-f)**3));if(f<1)requestAnimationFrame(count)}
+ requestAnimationFrame(count)
+ }
+}},{threshold:.07})
+document.querySelectorAll('#numeros h2,.stats,.case,main>article,.origins h2,.origins details,.about').forEach(el=>observer.observe(el))
+})()
 </script></body></html>
