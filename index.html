@@ -372,7 +372,7 @@ html.booting{overflow:hidden}
 <section id="projeto"><div class="between titlebar"><h2 class="eyebrow">02 &nbsp; / &nbsp; Projetos selecionados</h2><span class="counter">01 / 05</span></div>
 <div class="case"><article><h2>TechFix</h2><p>Um aplicativo para entender o desempenho do computador, revisar ajustes do Windows e decidir o que mudar.</p>
 <div class="tags"><span>Python</span><span>PySide6</span><span>Windows</span><span>Linux</span></div>
-<button class="pill" id="openCase">Explorar projeto <span class="arrow">↗</span></button></article>
+<a class="pill" style="width:fit-content" href="https://crzlx.github.io/techfix/" target="_blank" rel="noopener noreferrer">Conhecer o TechFix <span class="arrow" aria-hidden="true">↗</span></a></article>
 <figure aria-label="Galeria TechFix"><button class="shot" id="openImage" aria-label="Ampliar captura"><img id="image" alt="Visão geral do TechFix" src="assets/market-home.png"><span class="zoom">⤢</span></button>
 <figcaption class="between"><span aria-live="polite"><span id="ix" class="index"></span><span id="caption"></span></span><span class="controls"><button class="round" id="prev" aria-label="Imagem anterior">←</button><button class="round" id="next" aria-label="Próxima imagem">→</button></span></figcaption><div class="gallery"></div></figure></div></section>
 
@@ -458,7 +458,7 @@ function openSlide(i,big=false){
  $('num').textContent='0'+(pos+1)+' / 06';zoom(big)
  if(!viewer.open)viewer.showModal();viewer.scrollTop=0
 }
-for(const id of ['present','openCase'])$(id).onclick=()=>openSlide(0)
+$('present').onclick=()=>openSlide(0)
 $('openImage').onclick=()=>openSlide(idx,true)
 $('close').onclick=()=>viewer.close()
 $('back').onclick=()=>openSlide(pos-1);$('forward').onclick=()=>openSlide(pos+1)
