@@ -227,8 +227,8 @@ html.booting{overflow:hidden}
 #boot .window{width:min(900px,92vw);background:#090a10;border:1px solid #594779;box-shadow:0 22px 84px #030107ab,0 0 56px #9752ff19;border-radius:10px;overflow:hidden}
 #boot .terminalbar{display:flex;align-items:center;gap:13px;padding:10px 18px;background:#211e2e;border-bottom:1px solid #423852;color:#e6e1f7;font-size:clamp(12px,1.3vw,16px)}
 #boot .terminalbar b{color:#65ffcc;background:#080910;padding:2px 6px;border:1px solid #574a78;border-radius:3px}
-#skipBoot{margin-left:auto;font:500 13px var(--mono);color:#e2d9ff;padding:7px 10px;border:1px solid #605473;border-radius:4px}
-#skipBoot:hover{color:#64ffdc;border-color:currentColor}
+
+
 #boot .screen{font:500 clamp(12px,2.65vw,20px)/1.48 var(--mono);height:min(27em,76svh);overflow:hidden;padding:clamp(14px,3vw,34px);letter-spacing:-.035em}
 #boot pre,#boot code{font:inherit;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 #boot .path{color:#69ffdd}
@@ -238,18 +238,18 @@ html.booting{overflow:hidden}
 #boot .logotype span{color:#62ffd0}
 .booting #boot.ready{animation:compile .34s ease-in forwards}
 @keyframes compile{0%{opacity:1}35%{transform:translateX(2px);text-shadow:-2px 0 #07e7cb,2px 0 #9d58ff}100%{opacity:0;transform:translateY(-14px)}}
-@media(max-width:560px){#boot .terminalbar{gap:8px;padding:8px 10px}#skipBoot{font-size:11px}#boot .screen{height:min(28em,75svh)}}
+@media(max-width:560px){#boot .terminalbar{gap:8px;padding:8px 10px}#boot .screen{height:min(28em,75svh)}}
 @media(prefers-reduced-motion:reduce){.booting #boot.ready{animation:none}}
 }
 </style>
-<div id="boot" role="dialog" aria-label="Abertura do portfólio" aria-modal="true">
+<div id="boot" role="status" aria-label="Abertura do portfólio">
 <div class="window">
-<div class="terminalbar"><b aria-hidden="true">&gt;_</b> Prompt de Comando<button id="skipBoot">Pular ↵</button></div>
+<div class="terminalbar"><b aria-hidden="true">&gt;_</b> Prompt de Comando</div>
 <div class="screen" aria-hidden="true"><div class="logotype">Pedro Cândido<span>_</span></div><pre><span class="path">C:&#92;Pedro&#92;Portfolio&gt; </span><code></code></pre></div>
 </div></div>
 <script>
 ;(()=>{
- const html=document.documentElement,boot=document.getElementById('boot'),skip=document.getElementById('skipBoot')
+ const html=document.documentElement,boot=document.getElementById('boot')
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  if(matchMedia('print').matches){boot.remove();return}
  const code=boot.querySelector('code'),screen=boot.querySelector('.screen')
@@ -288,7 +288,7 @@ html.booting{overflow:hidden}
   reduced.removeEventListener('change',finish)
   document.dispatchEvent(new Event('terminalready'))
  }
- function onKey(e){if(['Escape','Enter',' '].includes(e.key)){e.preventDefault();finish()}}
+ function onKey(e){if(e.key==='Escape'){e.preventDefault();finish()}}
  function type(now){
   if(finished||document.hidden)return
   if(last)elapsed+=Math.max(0,Math.min(90,now-last))
@@ -316,7 +316,6 @@ html.booting{overflow:hidden}
   timer=setTimeout(finish,6200)
   raf=requestAnimationFrame(type)
  }
- skip.onclick=finish
  document.addEventListener('keydown',onKey)
  window.addEventListener('pagehide',finish)
  window.addEventListener('hashchange',finish)
@@ -424,7 +423,7 @@ html.booting{overflow:hidden}
 <b>C:&#92;Pedro&#92;Portfolio&gt;</b> <span id="cmdText">whoami</span>▍
 <span id="cmdReply">Pedro Cândido</span></pre></div>
 </div><div><p>Desenvolvo sites e aplicativos para pequenas empresas e profissionais autônomos. Minha experiência com assistência técnica me ensinou a começar pelo dia a dia de quem vai usar o sistema. No OrçaFácil, por exemplo, o cliente é cadastrado uma vez e os mesmos dados acompanham o orçamento, a ordem de serviço e o recibo.</p><div class="contact"><a href="https://github.com/crzlx">GitHub / crzlx ↗</a><a href="mailto:pedroscandido289@gmail.com">pedroscandido289@gmail.com ↗</a></div></div></section>
-</main><footer class="between"><span>Pedro Cândido / Portfólio</span><a href="?intro=cmd">Rever abertura</a><a href="#topo">Voltar ao topo ↑</a></footer></div>
+</main><footer class="between"><span>Pedro Cândido / Portfólio</span><a href="#topo">Voltar ao topo ↑</a></footer></div>
 <dialog aria-label="Apresentação do TechFix" id="viewer"><div class="viewer"><div class="between"><strong>Pedro Cândido / TechFix</strong><button id="close" class="pill">Fechar ×</button></div><div class="stage"><article aria-live="polite"><div class="eyebrow" id="kind"></div><h2 id="heading"></h2><p id="story"></p></article><img id="slide" alt=""></div>
 <div class="between"><span class="controls"><button id="back" class="round" aria-label="Slide anterior">←</button><span id="num"></span><button id="forward" class="round" aria-label="Próximo slide">→</button></span><button id="enlarge" class="pill">Ampliar</button></div></div></dialog>
 <div class="print"></div>
